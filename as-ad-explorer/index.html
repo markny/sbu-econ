@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AS–AD Explorer &amp; Exam Trainer (Mankiw) | SBU Econ</title>
+<meta name="description" content="Interactive Mankiw Ch. 14 AS-AD Explorer and Exam Trainer for St. Bonaventure University ECO 314. Practice demand shocks, temporary supply shocks, permanent real shocks, and Sticky-Price vs. Lucas long-run adjustment.">
+<link rel="canonical" href="https://sbu-econ.org/as-ad-explorer/">
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-alt: #f2f4f7;
+    --ink: #26333f;
+    --muted: #5c6b7a;
+    --rule: #d9e0e7;
+    --blue: #006fb9;
+    --blue-soft: rgba(0, 111, 185, 0.10);
+    --rust: #c6532d;
+    --rust-soft: rgba(198, 83, 45, 0.11);
+    --green: #257a5b;
+    --green-soft: rgba(37, 122, 91, 0.11);
+    --plum: #8b4a67;
+    --plum-soft: rgba(139, 74, 103, 0.11);
+    --gold: #c98a1a;
+    --gold-soft: rgba(201, 138, 26, 0.12);
+    --danger: #b53a3a;
+    --danger-soft: rgba(181, 58, 58, 0.10);
+    --font-serif: "Libertinus Serif", "Georgia", "Times New Roman", serif;
+    --font-sans: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(38, 51, 63, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 20px 44px;
+  }
+
+  /* Site breadcrumb nav */
+  .site-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+  }
+  .site-nav-bar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .site-nav-bar a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--rule);
+    margin-bottom: 18px;
+  }
+  .brand-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: inline-flex;
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .mode-tab:hover { color: var(--ink); }
+  .mode-tab.active {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(38, 51, 63, 0.18);
+  }
+
+  /* Workspace 2-column grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.92fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Walkthrough step pills */
+  .step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .step-pill {
+    flex: 1 1 130px;
+    border: 1px solid var(--rule);
+    background: var(--surface-alt);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .step-pill:hover { border-color: var(--ink); color: var(--ink); }
+  .step-pill.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .step-pill.sr-step.active {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+  .step-pill.lr-step.active {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  /* Policy toggle bar (adverse supply shock) */
+  .policy-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(201, 138, 26, 0.35);
+    font-size: 0.84rem;
+  }
+  .policy-toggle {
+    display: inline-flex;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .policy-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .policy-btn.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Graph canvas */
+  .graph-wrap {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .graph-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 11px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch.muted { height: 2px; background: #9aa5b1; }
+
+  /* 4 Outcome Summary Cards */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 640px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .metric-box {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 9px 11px;
+    background: var(--surface-alt);
+  }
+  .metric-box.sr { border-left: 4px solid var(--rust); background: var(--rust-soft); }
+  .metric-box.lr { border-left: 4px solid var(--green); background: var(--green-soft); }
+  .metric-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .metric-val {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+  .metric-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Narrative panel */
+  .narrative-card { border-left: 4px solid var(--blue); }
+  .narrative-card.sr { border-left-color: var(--rust); }
+  .narrative-card.lr { border-left-color: var(--green); }
+
+  .narrative-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .narrative-card.sr .narrative-tag { background: var(--rust-soft); color: var(--rust); }
+  .narrative-card.lr .narrative-tag { background: var(--green-soft); color: var(--green); }
+
+  .narrative-card h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.28;
+  }
+  .narrative-body p {
+    margin: 0 0 9px;
+    font-size: 0.93rem;
+  }
+  .narrative-body p:last-child { margin-bottom: 0; }
+
+  .callout-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+    font-size: 0.86rem;
+  }
+
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface-alt); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: #1a242d; }
+  .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.green:hover:not(:disabled) { background: #1d644a; }
+  .btn.rust { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .btn.rust:hover:not(:disabled) { background: #a84220; }
+
+  /* Shock Selector */
+  .section-title {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .shock-group-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 10px 0 5px;
+  }
+  .shock-group-label:first-of-type { margin-top: 0; }
+  .shock-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .shock-btn {
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    font-family: var(--font-sans);
+  }
+  .shock-btn:hover { border-color: var(--blue); background: #fff; }
+  .shock-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    box-shadow: inset 0 0 0 1px var(--blue);
+  }
+  .shock-name {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .shock-desc {
+    display: block;
+    font-size: 0.73rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Practice Mode */
+  .practice-step {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 12px 13px;
+    margin-bottom: 11px;
+    background: var(--surface);
+  }
+  .practice-step.locked {
+    opacity: 0.5;
+    background: var(--surface-alt);
+    pointer-events: none;
+  }
+  .practice-step.done {
+    border-color: var(--green);
+    background: #f5fbf8;
+  }
+  .practice-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .practice-step-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .badge-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--muted);
+  }
+  .practice-step.done .badge-status {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .quiz-field.full { grid-column: 1 / -1; }
+  .quiz-field label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .quiz-field select {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .feedback {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .feedback.ok   { background: var(--green-soft); border: 1px solid rgba(37,122,91,0.35); color: #19553f; }
+  .feedback.err  { background: var(--danger-soft); border: 1px solid rgba(181,58,58,0.35); color: #842525; }
+  .feedback.info { background: var(--gold-soft); border: 1px solid rgba(201,138,26,0.35); color: #754f0b; }
+
+  /* Exam Cheat Sheet */
+  .cheatsheet {
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .cheatsheet h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+  .rules-3col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    font-size: 0.87rem;
+  }
+  @media (max-width: 780px) {
+    .rules-3col { grid-template-columns: 1fr; }
+  }
+  .rule-pill {
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 11px 12px;
+    border: 1px solid var(--rule);
+  }
+  .rule-num {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .rule-pill.sras .rule-num { color: var(--rust); }
+  .rule-pill.lras .rule-num { color: var(--green); }
+
+  /* SRAS Mechanism Switcher (Sticky-Price vs. Lucas Imperfect Info) */
+  .mech-box {
+    margin-top: 11px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: #fcfdfe;
+    overflow: hidden;
+  }
+  .mech-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 7px 10px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mech-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+  .mech-tabs {
+    display: inline-flex;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .mech-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mech-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .mech-body {
+    padding: 9px 11px;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .models-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.86rem;
+  }
+  @media (max-width: 780px) {
+    .models-2col { grid-template-columns: 1fr; }
+  }
+  .model-card {
+    background: #fcfdfe;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--plum);
+    border-radius: 8px;
+    padding: 11px 13px;
+  }
+  .model-card.lucas { border-left-color: var(--gold); }
+  .model-card-title {
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="site-nav-bar" aria-label="Related SBU Econ tools">
+    <a href="../#other-tools">← SBU Econ · All tools</a>
+    <a href="../solow/">The Solow Lab</a>
+    <a href="../ai-growth/">AI Growth Explorer</a>
+    <a href="../cobb-douglas/">Cobb–Douglas Explorer</a>
+  </nav>
+
+  <header class="topbar">
+    <div>
+      <div class="brand-kicker">St. Bonaventure University · ECO 314 · Intermediate Macroeconomics (Mankiw)</div>
+      <h1>Aggregate Demand &amp; Aggregate Supply (SR → LR Explorer)</h1>
+      <p class="subtitle">Trace how demand shocks, temporary supply shocks, and permanent productivity shocks move output (<strong>Y</strong>) and prices (<strong>P</strong>) from <strong>A → B → C</strong>.</p>
+    </div>
+    <div class="mode-tabs" role="tablist" aria-label="App Mode">
+      <button id="tab-walkthrough" class="mode-tab active" role="tab" aria-selected="true">1. Guided Walkthrough</button>
+      <button id="tab-practice" class="mode-tab" role="tab" aria-selected="false">2. Exam Practice (Shift It Yourself)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT COLUMN: GRAPH + OUTCOME SUMMARY -->
+    <section class="card">
+      <!-- Walkthrough Step Bar -->
+      <div id="walkthrough-step-bar" class="step-bar">
+        <button class="step-pill active" data-step="1">1. Initial Equilibrium (A)</button>
+        <button class="step-pill sr-step" data-step="2">2. Short-Run Impact (A → B)</button>
+        <button class="step-pill lr-step" data-step="3">3. Long-Run Outcome (B → C)</button>
+      </div>
+
+      <!-- Policy Toggle (shown only for adverse supply shock in walkthrough) -->
+      <div id="policy-bar" class="policy-bar hidden">
+        <div><strong>Stagflation Dilemma (Mankiw):</strong> How does the Fed respond in the long run?</div>
+        <div class="policy-toggle" role="group" aria-label="Long-run policy response">
+          <button id="pol-none" class="policy-btn active">No Policy (Self-Correct)</button>
+          <button id="pol-fed" class="policy-btn">Fed Accommodates (M ↑)</button>
+        </div>
+      </div>
+
+      <!-- Practice Header Bar -->
+      <div id="practice-header-bar" class="hidden" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+        <div>
+          <span class="narrative-tag" style="margin-bottom:0;" id="practice-scenario-tag">Prompt 1 of 8</span>
+          <strong style="margin-left:8px; font-size:0.95rem;" id="practice-scenario-title">Government Spending Increases</strong>
+        </div>
+        <div style="display:flex; gap:7px;">
+          <button id="btn-practice-reset" class="btn">Reset</button>
+          <button id="btn-practice-next" class="btn primary">Next Prompt →</button>
+        </div>
+      </div>
+
+      <!-- SVG Graph -->
+      <div class="graph-wrap">
+        <svg id="chart" viewBox="0 0 680 480" role="img" aria-label="AS-AD diagram showing LRAS, SRAS, and AD curves with short-run and long-run equilibria"></svg>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--ink)"></span> LRAS (Natural Output Ȳ)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span> Aggregate Demand (AD)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--rust)"></span> Short-Run AS (SRAS)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--green)"></span> LR Adjustment Curve</span>
+        <span class="legend-item"><span class="swatch muted"></span> Prior Curve Position</span>
+      </div>
+
+      <!-- 4 Outcome Metric Boxes -->
+      <div class="metrics-grid">
+        <div class="metric-box sr">
+          <div class="metric-label">Short-Run Output (Y)</div>
+          <div class="metric-val" id="m-sry">—</div>
+          <div class="metric-sub" id="m-sry-note">At point B</div>
+        </div>
+        <div class="metric-box sr">
+          <div class="metric-label">Short-Run Price (P)</div>
+          <div class="metric-val" id="m-srp">—</div>
+          <div class="metric-sub" id="m-srp-note">At point B</div>
+        </div>
+        <div class="metric-box lr">
+          <div class="metric-label">Long-Run Output (Y)</div>
+          <div class="metric-val" id="m-lry">—</div>
+          <div class="metric-sub" id="m-lry-note">At point C</div>
+        </div>
+        <div class="metric-box lr">
+          <div class="metric-label">Long-Run Price (P)</div>
+          <div class="metric-val" id="m-lrp">—</div>
+          <div class="metric-sub" id="m-lrp-note">At point C</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: WALKTHROUGH OR PRACTICE -->
+    <aside class="stack">
+
+      <!-- WALKTHROUGH PANEL -->
+      <div id="walkthrough-panel" class="stack">
+        <div class="card narrative-card" id="narrative-card">
+          <span class="narrative-tag" id="nar-tag">Step 1 of 3</span>
+          <h2 id="nar-title">Initial Long-Run Equilibrium (A)</h2>
+          <div class="narrative-body" id="nar-body"></div>
+          <div class="step-nav">
+            <button id="btn-prev-step" class="btn">← Back</button>
+            <button id="btn-replay" class="btn green hidden">▶ Replay Shift</button>
+            <button id="btn-next-step" class="btn primary">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Choose a Macroeconomic Shock</div>
+
+          <div class="shock-group-label">Aggregate Demand Shocks (LRAS Fixed)</div>
+          <div class="shock-grid">
+            <button class="shock-btn active" data-shock="gov_up">
+              <span class="shock-name">Gov. Spending Rises (G ↑)</span>
+              <span class="shock-desc">Expansionary fiscal policy</span>
+            </button>
+            <button class="shock-btn" data-shock="vel_up">
+              <span class="shock-name">Velocity Rises (V ↑)</span>
+              <span class="shock-desc">MV = PY · faster money turnover</span>
+            </button>
+            <button class="shock-btn" data-shock="money_down">
+              <span class="shock-name">Fed Cuts Money Supply (M ↓)</span>
+              <span class="shock-desc">Contractionary monetary policy</span>
+            </button>
+            <button class="shock-btn" data-shock="conf_down">
+              <span class="shock-name">Confidence Falls (C, I ↓)</span>
+              <span class="shock-desc">Demand-driven recession</span>
+            </button>
+          </div>
+
+          <div class="shock-group-label">Temporary Supply Shocks (SRAS Only · LRAS Fixed)</div>
+          <div class="shock-grid">
+            <button class="shock-btn" data-shock="oil_up">
+              <span class="shock-name">Oil Price Spike (Adverse)</span>
+              <span class="shock-desc">Stagflation + Fed policy choice</span>
+            </button>
+            <button class="shock-btn" data-shock="oil_down">
+              <span class="shock-name">Energy Costs Drop (Favorable)</span>
+              <span class="shock-desc">Temporary boom + lower P</span>
+            </button>
+          </div>
+
+          <div class="shock-group-label">Permanent Real Shocks (Both LRAS &amp; SRAS Shift)</div>
+          <div class="shock-grid">
+            <button class="shock-btn" data-shock="tech_up">
+              <span class="shock-name">Productivity / AI Boom (Ȳ ↑)</span>
+              <span class="shock-desc">Higher long-run capacity</span>
+            </button>
+            <button class="shock-btn" data-shock="cap_down">
+              <span class="shock-name">Capital / Labor Loss (Ȳ ↓)</span>
+              <span class="shock-desc">Lower long-run capacity</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM PRACTICE PANEL -->
+      <div id="practice-panel" class="stack hidden">
+        <div class="card">
+          <div class="section-title">Exam Prompt</div>
+          <p id="practice-prompt" style="margin:0 0 12px; font-size:0.94rem;"></p>
+
+          <!-- Practice Step 1: Short-Run Shift -->
+          <div class="practice-step" id="pstep-1">
+            <div class="practice-step-head">
+              <span class="practice-step-title">Step 1: Shift the curve(s) for the Short Run</span>
+              <span class="badge-status" id="pstatus-1">Your turn</span>
+            </div>
+            <div class="quiz-grid">
+              <div class="quiz-field">
+                <label for="p-sr-curve">Which curve(s) shift first?</label>
+                <select id="p-sr-curve">
+                  <option value="">Choose curve...</option>
+                  <option value="AD">AD only</option>
+                  <option value="SRAS">SRAS only</option>
+                  <option value="BOTH_AS">Both LRAS &amp; SRAS together</option>
+                  <option value="LRAS">LRAS only</option>
+                </select>
+              </div>
+              <div class="quiz-field">
+                <label for="p-sr-dir">Which direction?</label>
+                <select id="p-sr-dir">
+                  <option value="">Choose direction...</option>
+                  <option value="right">Right (or Down/Right for SRAS)</option>
+                  <option value="left">Left (or Up/Left for SRAS)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:9px;">
+              <button id="btn-check-p1" class="btn rust" style="flex:1;">Apply Short-Run Shift</button>
+              <button id="btn-hint-p1" class="btn">Hint</button>
+            </div>
+            <div id="pfb-1" class="feedback hidden"></div>
+          </div>
+
+          <!-- Practice Step 2: Read SR Effect -->
+          <div class="practice-step locked" id="pstep-2">
+            <div class="practice-step-head">
+              <span class="practice-step-title">Step 2: Read the Short-Run Impact (A → B)</span>
+              <span class="badge-status" id="pstatus-2">Locked</span>
+            </div>
+            <div class="quiz-grid">
+              <div class="quiz-field">
+                <label for="p-sr-y">Short-Run Output (Y)</label>
+                <select id="p-sr-y">
+                  <option value="">Choose...</option>
+                  <option value="up">Increases (Y ↑)</option>
+                  <option value="down">Decreases (Y ↓)</option>
+                  <option value="same">Unchanged</option>
+                </select>
+              </div>
+              <div class="quiz-field">
+                <label for="p-sr-p">Short-Run Price Level (P)</label>
+                <select id="p-sr-p">
+                  <option value="">Choose...</option>
+                  <option value="up">Increases (P ↑)</option>
+                  <option value="down">Decreases (P ↓)</option>
+                  <option value="same">Unchanged</option>
+                </select>
+              </div>
+            </div>
+            <button id="btn-check-p2" class="btn primary" style="width:100%; margin-top:9px;">Check Short-Run Impact</button>
+            <div id="pfb-2" class="feedback hidden"></div>
+          </div>
+
+          <!-- Practice Step 3: Long-Run Adjustment -->
+          <div class="practice-step locked" id="pstep-3">
+            <div class="practice-step-head">
+              <span class="practice-step-title">Step 3: Long-Run Adjustment (B → C)</span>
+              <span class="badge-status" id="pstatus-3">Locked</span>
+            </div>
+            <div class="quiz-grid">
+              <div class="quiz-field full">
+                <label for="p-lr-move">How does the economy move from B to C?</label>
+                <select id="p-lr-move">
+                  <option value="">Choose long-run adjustment...</option>
+                  <option value="SRAS_up">SRAS shifts Up/Left (wages &amp; expected P rise)</option>
+                  <option value="SRAS_down">SRAS shifts Down/Right (wages &amp; expected P fall)</option>
+                  <option value="AD_right">AD shifts Right (Fed accommodates with M ↑)</option>
+                  <option value="AD_back">AD shifts back to its original position</option>
+                  <option value="LRAS_follows">LRAS shifts to meet the new SR equilibrium</option>
+                </select>
+              </div>
+              <div class="quiz-field">
+                <label for="p-lr-y">Final LR Output (C vs. A)</label>
+                <select id="p-lr-y">
+                  <option value="">Choose...</option>
+                  <option value="same">Returns to original Ȳ</option>
+                  <option value="up">Permanently higher (new Ȳ)</option>
+                  <option value="down">Permanently lower (new Ȳ)</option>
+                </select>
+              </div>
+              <div class="quiz-field">
+                <label for="p-lr-p">Final LR Price Level (C vs. A)</label>
+                <select id="p-lr-p">
+                  <option value="">Choose...</option>
+                  <option value="up">Higher than original P₀</option>
+                  <option value="down">Lower than original P₀</option>
+                  <option value="same">Returns to original P₀</option>
+                </select>
+              </div>
+            </div>
+            <button id="btn-check-p3" class="btn green" style="width:100%; margin-top:9px;">Apply Long-Run Adjustment</button>
+            <div id="pfb-3" class="feedback hidden"></div>
+          </div>
+
+          <div style="font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+            <span id="practice-score">Solved: 0 / 8 prompts</span>
+            <button id="btn-show-answer" class="btn" style="font-size:0.78rem; padding:4px 9px;">Reveal Solution</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Mankiw Ch. 14 AS-AD Rules Cheat Sheet -->
+  <section class="cheatsheet">
+    <h3>Our Class AS–AD Rules (Mankiw Ch. 14: Y = Ȳ + α(P − EP))</h3>
+    <div class="rules-3col">
+      <div class="rule-pill">
+        <div class="rule-num">Rule 1 · Demand Shocks (G, T, M, V, C, I)</div>
+        <div><strong>SR:</strong> Shift <strong>AD only</strong> (LRAS never moves). Both Y and P move in the direction of the shift.<br><strong>LR:</strong> Expected prices (EP) and wages adjust → <strong>SRAS shifts</strong> until Y returns to Ȳ at a permanently different P.</div>
+      </div>
+      <div class="rule-pill sras">
+        <div class="rule-num">Rule 2 · Temporary Supply Shocks (Oil, Input Costs)</div>
+        <div><strong>SR:</strong> Shift <strong>SRAS only</strong> (LRAS stays fixed at Ȳ). Y and P move in <em>opposite</em> directions (stagflation when adverse).<br><strong>LR:</strong> With <em>no policy</em>, slack/tightness pulls <strong>SRAS back</strong> to A. With <em>Fed accommodation</em>, <strong>AD shifts right</strong> to restore Ȳ at permanently higher P.</div>
+      </div>
+      <div class="rule-pill lras">
+        <div class="rule-num">Rule 3 · Permanent Real Shocks (Tech, Capital, Labor)</div>
+        <div><strong>SR:</strong> Because Ȳ enters both LRAS and SRAS, <strong>both LRAS and SRAS shift together</strong> in the direction of the shock.<br><strong>LR:</strong> Expected prices catch up to the new price level → <strong>SRAS finishes adjusting</strong> until Y reaches the new Ȳ.</div>
+      </div>
+    </div>
+
+    <div class="models-2col">
+      <div class="model-card">
+        <div class="model-card-title">Why Does SRAS Shift? — Sticky-Price Model</div>
+        <div>Firms set catalog/menu prices in advance based on their <strong>expected price level (EP)</strong>. If actual prices rise above EP, sticky-price firms look unusually cheap and sell more (<em>Y &gt; Ȳ</em>). When they finally reprint menus, they raise EP and reset prices higher—supplying less at any given P, which shifts <strong>SRAS up/left</strong> until <em>P = EP</em>. (If <em>P &lt; EP</em>, they reset prices lower and <strong>SRAS shifts down/right</strong>.)</div>
+      </div>
+      <div class="model-card lucas">
+        <div class="model-card-title">Why Does SRAS Shift? — Imperfect-Info (Lucas) Model</div>
+        <div>Producers observe their <em>own</em> price instantly but cannot immediately see the overall price level P. When <em>P &gt; EP</em>, they mistake general inflation for a relative-price gain in their own market and produce more (<em>Y &gt; Ȳ</em>). Once they realize <em>all</em> prices rose, they raise EP and cut output back to normal—shifting <strong>SRAS up/left</strong> until <em>P = EP</em>. (If <em>P &lt; EP</em>, they realize all prices fell, lower EP, and <strong>SRAS shifts down/right</strong>.)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * 1. EXACT MANKIW CH. 14 LINEAR AS-AD MODEL
+   *    AD:   P = (100 + dAD) - (Y - 100)  =>  P = 200 + dAD - Y
+   *    SRAS: P = EP + (Y - Ybar) + s      (since Y = Ybar + (P - EP) - s, alpha=1)
+   *    LRAS: Y = Ybar
+   *
+   *    Intersection of AD(dAD) and SRAS(Ybar, EP, s):
+   *      200 + dAD - Y = EP + Y - Ybar + s
+   *      => 2Y = 200 + dAD + Ybar - EP - s
+   *      => Y* = (200 + dAD + Ybar - EP - s) / 2
+   *      => P* = 200 + dAD - Y*
+   * ========================================================================= */
+  function intersect(dAD, Ybar, EP, s) {
+    const Y = (200 + dAD + Ybar - EP - s) / 2;
+    const P = 200 + dAD - Y;
+    return { Y, P };
+  }
+
+  /* =========================================================================
+   * 2. SHOCK CATALOG (ALL 8 WALKTHROUGH & PRACTICE SCENARIOS)
+   * ========================================================================= */
+  const SHOCKS = {
+    gov_up: {
+      id: 'gov_up',
+      title: 'Government Spending Increases (G ↑)',
+      category: 'demand',
+      prompt: 'Congress passes a major increase in government spending (G ↑) with taxes unchanged. Trace the short-run (A → B) and long-run (B → C) effects assuming no further policy changes.',
+      sr: { dAD: 24, Ybar: 100, EP: 100, s: 0, curve: 'AD', dir: 'right', yDir: 'up', pDir: 'up' },
+      lr: { dAD: 24, Ybar: 100, EP: 124, s: 0, move: 'SRAS_up', yDir: 'same', pDir: 'up' },
+      hasPolicyChoice: false,
+      srWhy: 'Higher government purchases (G ↑) directly raise total spending (Y = C + I + G + NX) at every price level, so <strong>AD shifts right</strong> from AD₁ to AD₂.',
+      srResult: 'In the short run, because prices are sticky or information is imperfect, firms respond to higher demand by producing more AND raising prices somewhat: output rises above natural output (<strong>Y ↑</strong>, low unemployment) and the price level rises (<strong>P ↑</strong>).',
+      lrWhy: 'At B, actual prices are above what firms and workers expected (P > EP) and output exceeds natural output (Y > Ȳ). As expectations adjust upward (EP ↑), <strong>SRAS shifts up/left</strong> to SRAS₂.',
+      lrResult: 'In the long run (C), output returns to its natural level <strong>Ȳ</strong>—fiscal policy cannot permanently raise potential GDP—and the price level ends up permanently higher.',
+      hint1: 'Government spending G is a component of Aggregate Demand (Y = C + I + G + NX). Does higher G shift AD right or left?'
+    },
+    vel_up: {
+      id: 'vel_up',
+      title: 'Velocity of Money Increases (V ↑)',
+      category: 'demand',
+      prompt: 'New digital payment apps let households hold less cash, causing the velocity of money to increase permanently (V ↑) while M stays fixed. Trace the short-run (A → B) and long-run (B → C) effects.',
+      sr: { dAD: 24, Ybar: 100, EP: 100, s: 0, curve: 'AD', dir: 'right', yDir: 'up', pDir: 'up' },
+      lr: { dAD: 24, Ybar: 100, EP: 124, s: 0, move: 'SRAS_up', yDir: 'same', pDir: 'up' },
+      hasPolicyChoice: false,
+      srWhy: 'From the quantity equation <strong>MV = PY</strong>, higher velocity means every dollar circulates faster, raising nominal spending (MV) at any given price level. Thus <strong>AD shifts right</strong> from AD₁ to AD₂.',
+      srResult: 'With sticky short-run prices, the burst in spending pushes output above natural output (<strong>Y ↑</strong>) and lifts the price level (<strong>P ↑</strong>) as we move along SRAS₁ from A to B.',
+      lrWhy: 'Because Y > Ȳ and P > EP, tight labor markets push wages and price expectations upward (EP ↑). That shifts <strong>SRAS up/left</strong> until output returns to Ȳ.',
+      lrResult: 'At long-run equilibrium C, real GDP is back at <strong>Ȳ</strong> and the higher velocity shows up entirely in a permanently higher price level (classical neutrality in the long run).',
+      hint1: 'Remember Mankiw’s quantity equation: MV = PY. When V rises with M constant, nominal spending rises at every P—which curve shifts?'
+    },
+    money_down: {
+      id: 'money_down',
+      title: 'Fed Cuts the Money Supply (M ↓)',
+      category: 'demand',
+      prompt: 'To fight inflation, the Federal Reserve reduces the money supply (M ↓). Trace the short-run (A → B) and automatic long-run (B → C) effects.',
+      sr: { dAD: -24, Ybar: 100, EP: 100, s: 0, curve: 'AD', dir: 'left', yDir: 'down', pDir: 'down' },
+      lr: { dAD: -24, Ybar: 100, EP: 76, s: 0, move: 'SRAS_down', yDir: 'same', pDir: 'down' },
+      hasPolicyChoice: false,
+      srWhy: 'From the quantity equation <strong>MV = PY</strong>, a lower money supply reduces nominal spending (MV) at every price level, so <strong>AD shifts left</strong> from AD₁ to AD₂.',
+      srResult: 'In the short run, sticky prices and imperfect information prevent instant adjustment, so the economy slips into a recession (<strong>Y ↓</strong> below Ȳ) alongside a lower price level (<strong>P ↓</strong>) at B.',
+      lrWhy: 'With high unemployment (Y < Ȳ) and actual prices below expectations (P < EP), wages and expected prices gradually fall (EP ↓), shifting <strong>SRAS down/right</strong> to SRAS₂.',
+      lrResult: 'In the long run (C), output recovers to <strong>Ȳ</strong> at a permanently lower price level—illustrating long-run monetary neutrality.',
+      hint1: 'The Fed controls the money supply M, which shifts Aggregate Demand. Does a cut in M shift AD left or right?'
+    },
+    conf_down: {
+      id: 'conf_down',
+      title: 'Consumer & Business Confidence Falls (C, I ↓)',
+      category: 'demand',
+      prompt: 'A wave of pessimism causes households to cut consumption and firms to cancel investment projects (C ↓, I ↓). Assuming the Fed and Congress do nothing, trace SR (A → B) and LR (B → C).',
+      sr: { dAD: -24, Ybar: 100, EP: 100, s: 0, curve: 'AD', dir: 'left', yDir: 'down', pDir: 'down' },
+      lr: { dAD: -24, Ybar: 100, EP: 76, s: 0, move: 'SRAS_down', yDir: 'same', pDir: 'down' },
+      hasPolicyChoice: false,
+      srWhy: 'Lower autonomous consumption and investment reduce total spending at every price level, so <strong>AD shifts left</strong> from AD₁ to AD₂.',
+      srResult: 'Output falls below potential (<strong>Y ↓</strong>, recession) and the price level drops (<strong>P ↓</strong>) as the economy moves down along SRAS₁ to point B.',
+      lrWhy: 'Without policy stimulus, persistent slack (Y < Ȳ) and lower prices (P < EP) gradually push wages and expected prices down (EP ↓), shifting <strong>SRAS down/right</strong> until the recession closes.',
+      lrResult: 'At C, real output eventually returns to <strong>Ȳ</strong> at a lower price level—though Keynesians emphasize this self-correction can be slow and painful.',
+      hint1: 'Consumption (C) and Investment (I) are components of Aggregate Demand. Does a drop in C and I shift AD left or right?'
+    },
+    oil_up: {
+      id: 'oil_up',
+      title: 'Oil Price Spike (Adverse Supply Shock)',
+      category: 'temp_supply',
+      prompt: 'An overseas conflict causes global oil prices to surge temporarily, raising firms’ production costs. Trace the SR impact (A → B) and the LR outcome assuming NO Fed policy intervention.',
+      sr: { dAD: 0, Ybar: 100, EP: 100, s: 24, curve: 'SRAS', dir: 'left', yDir: 'down', pDir: 'up' },
+      lr: { dAD: 0, Ybar: 100, EP: 76, s: 24, move: 'SRAS_down', yDir: 'same', pDir: 'same' },
+      lrAccom: { dAD: 24, Ybar: 100, EP: 100, s: 24, move: 'AD_right', yDir: 'same', pDir: 'up' },
+      hasPolicyChoice: true,
+      srWhy: 'Higher energy costs raise marginal production costs at every level of output, so <strong>SRAS shifts up/left</strong> to SRAS₂. Because this is a temporary cost shock (capital, labor, and technology are intact), <strong>LRAS stays fixed</strong> at Ȳ.',
+      srResult: 'The economy suffers <strong>stagflation</strong> at B: falling output and rising unemployment (<strong>Y ↓</strong>) combined with a rising price level (<strong>P ↑</strong>).',
+      lrWhy: '<strong>No Policy (Self-Correction):</strong> With the Fed holding AD steady, recessionary slack (Y < Ȳ) puts downward pressure on wages and other prices (and energy markets ease), pulling <strong>SRAS back down/right</strong> to SRAS₁.',
+      lrResult: 'Output returns to <strong>Ȳ</strong> and the price level returns to <strong>P₀</strong> (back at A)—avoiding permanent inflation, but forcing the economy to endure a recession.',
+      lrWhyAccom: '<strong>Fed Accommodates (M ↑):</strong> To rescue the economy from recession quickly, the Fed expands the money supply, shifting <strong>AD right</strong> from AD₁ to AD₂ so it intersects SRAS₂ right at Ȳ.',
+      lrResultAccom: 'Output quickly returns to <strong>Ȳ</strong> at C, avoiding a prolonged slump—but the price level settles <strong>permanently higher</strong> (Mankiw’s classic policy trade-off).',
+      hint1: 'An oil price spike raises firms’ input costs. Under our class rules, a temporary cost shock shifts SRAS only—which way?'
+    },
+    oil_up_fed: {
+      id: 'oil_up_fed',
+      title: 'Oil Price Spike + Fed Accommodates (M ↑)',
+      category: 'temp_supply_fed',
+      prompt: 'Global oil prices spike temporarily (adverse supply shock). This time, the Fed refuses to tolerate a recession and ACCOMMODATES the shock in the long run by expanding M. Trace SR (A → B) and LR (B → C).',
+      sr: { dAD: 0, Ybar: 100, EP: 100, s: 24, curve: 'SRAS', dir: 'left', yDir: 'down', pDir: 'up' },
+      lr: { dAD: 24, Ybar: 100, EP: 100, s: 24, move: 'AD_right', yDir: 'same', pDir: 'up' },
+      hasPolicyChoice: false,
+      hint1: 'First, handle the short-run oil spike: a temporary cost shock shifts SRAS only (up/left). Fed accommodation happens in Step 3!'
+    },
+    oil_down: {
+      id: 'oil_down',
+      title: 'Temporary Energy Cost Drop (Favorable Supply Shock)',
+      category: 'temp_supply',
+      prompt: 'A temporary surge in global oil production causes energy prices to drop sharply. Trace the short-run (A → B) and automatic long-run (B → C) effects.',
+      sr: { dAD: 0, Ybar: 100, EP: 100, s: -24, curve: 'SRAS', dir: 'right', yDir: 'up', pDir: 'down' },
+      lr: { dAD: 0, Ybar: 100, EP: 124, s: -24, move: 'SRAS_up', yDir: 'same', pDir: 'same' },
+      hasPolicyChoice: false,
+      srWhy: 'Cheaper energy lowers firms’ short-run production costs at every output level, shifting <strong>SRAS down/right</strong> to SRAS₂ while <strong>LRAS remains fixed</strong> at Ȳ.',
+      srResult: 'The best of both worlds in the short run (B): output expands above potential (<strong>Y ↑</strong>) while the price level falls (<strong>P ↓</strong>).',
+      lrWhy: 'Because output is above natural output (Y > Ȳ), tight labor markets bid wages upward (and the temporary energy windfall fades), pushing <strong>SRAS back up/left</strong> to SRAS₁.',
+      lrResult: 'In the long run, the economy returns to its original equilibrium <strong>A</strong> (Y = Ȳ, P = P₀).',
+      hint1: 'Cheaper input costs lower firms’ prices at any output level—shifting SRAS only (down/right).'
+    },
+    tech_up: {
+      id: 'tech_up',
+      title: 'Permanent Productivity / AI Boom (Ȳ ↑)',
+      category: 'perm_supply',
+      prompt: 'A wave of AI and automation permanently raises worker productivity across the economy (Ȳ ↑). Following our Mankiw Ch. 14 rule, trace the SR (A → B) and LR (B → C) effects.',
+      sr: { dAD: 0, Ybar: 120, EP: 100, s: 0, curve: 'BOTH_AS', dir: 'right', yDir: 'up', pDir: 'down' },
+      lr: { dAD: 0, Ybar: 120, EP: 80, s: 0, move: 'SRAS_down', yDir: 'up', pDir: 'down' },
+      hasPolicyChoice: false,
+      srWhy: 'Higher productivity permanently raises natural output from Ȳ₁ to Ȳ₂. Because Ȳ appears directly inside Mankiw’s SRAS equation <em>Y = Ȳ + α(P − EP)</em>, <strong>both LRAS and SRAS shift right together</strong> in the short run!',
+      srResult: 'At B, output rises (<strong>Y ↑</strong>) and the price level falls (<strong>P ↓</strong>). Notice that sticky expectations (EP still at 100) keep Y_B partway between Ȳ₁ and Ȳ₂.',
+      lrWhy: 'At B, actual prices are below expected prices (P < EP) and the economy still has unused capacity relative to its new potential (Y_B < Ȳ₂). As expected prices fall (EP ↓), <strong>SRAS shifts further down/right</strong> to SRAS₃.',
+      lrResult: 'At long-run equilibrium C, the economy enjoys permanently higher real GDP (<strong>Ȳ₂</strong>) and a permanently lower price level (assuming AD is unchanged).',
+      hint1: 'This is a PERMANENT productivity gain (Ȳ rises). Under our Mankiw Ch. 14 rule, does it shift LRAS only or BOTH LRAS and SRAS together?'
+    },
+    cap_down: {
+      id: 'cap_down',
+      title: 'Permanent Capital / Labor Loss (Ȳ ↓)',
+      category: 'perm_supply',
+      prompt: 'A permanent decline in the working-age population reduces the economy’s productive capacity (Ȳ ↓). Following our Mankiw Ch. 14 rule, trace the SR (A → B) and LR (B → C) effects.',
+      sr: { dAD: 0, Ybar: 80, EP: 100, s: 0, curve: 'BOTH_AS', dir: 'left', yDir: 'down', pDir: 'up' },
+      lr: { dAD: 0, Ybar: 80, EP: 120, s: 0, move: 'SRAS_up', yDir: 'down', pDir: 'up' },
+      hasPolicyChoice: false,
+      srWhy: 'A permanently smaller labor force reduces natural output from Ȳ₁ to Ȳ₂. Under Mankiw’s Ch. 14 equation <em>Y = Ȳ + α(P − EP)</em>, <strong>both LRAS and SRAS shift left together</strong> in the short run.',
+      srResult: 'At B, output falls (<strong>Y ↓</strong>) and the price level rises (<strong>P ↑</strong>). Because expected prices haven’t adjusted upward yet, Y_B is temporarily above the new lower natural output Ȳ₂.',
+      lrWhy: 'Since actual prices exceed expectations (P > EP) and Y_B > Ȳ₂, wages and expected prices rise (EP ↑), shifting <strong>SRAS further up/left</strong> to SRAS₃.',
+      lrResult: 'At long-run equilibrium C, output settles at the permanently lower natural level <strong>Ȳ₂</strong> with a permanently higher price level.',
+      hint1: 'A permanent loss of labor/capital reduces Ȳ. Under our Mankiw Ch. 14 rule, BOTH LRAS and SRAS shift left together.'
+    }
+  };
+
+  const PRACTICE_ORDER = [
+    'gov_up',
+    'vel_up',
+    'money_down',
+    'oil_up',
+    'oil_up_fed',
+    'tech_up',
+    'conf_down',
+    'cap_down'
+  ];
+
+  /* =========================================================================
+   * 3. APP STATE
+   * ========================================================================= */
+  const state = {
+    mode: 'walkthrough', // 'walkthrough' | 'practice'
+    shockId: 'gov_up',
+    step: 1,             // 1=Init, 2=SR, 3=LR
+    policy: 'none',      // 'none' | 'fed' (for oil_up)
+    asModel: 'sticky',   // 'sticky' | 'lucas' (explainer lens for SRAS)
+    animT: 1.0,
+    animPhase: 'none',   // 'sr' | 'lr' | 'none'
+    animFrame: null,
+
+    // Practice state
+    pIndex: 0,
+    pStep: 1,            // 1=SR shift, 2=SR readout, 3=LR shift & readout, 4=done
+    pSolvedSet: new Set(),
+  };
+
+  /* =========================================================================
+   * 4. SVG RENDERER
+   * ========================================================================= */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const VIEW = {
+    w: 680, h: 480,
+    padL: 64, padR: 34, padT: 36, padB: 72,
+    yMin: 50, yMax: 150, // Horizontal axis: Real GDP (Y)
+    pMin: 50, pMax: 150  // Vertical axis: Price Level (P)
+  };
+
+  const toSX = (Y) => VIEW.padL + ((Y - VIEW.yMin) / (VIEW.yMax - VIEW.yMin)) * (VIEW.w - VIEW.padL - VIEW.padR);
+  const toSY = (P) => (VIEW.h - VIEW.padB) - ((P - VIEW.pMin) / (VIEW.pMax - VIEW.pMin)) * (VIEW.h - VIEW.padT - VIEW.padB);
+
+  function el(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function addText(txt, attrs, parent) {
+    const n = el('text', attrs, parent);
+    n.textContent = txt;
+    return n;
+  }
+
+  // Clip linear line P = m*Y + c inside [yMin, yMax] x [pMin, pMax]
+  function clipLine(m, c) {
+    const pts = [];
+    const { yMin, yMax, pMin, pMax } = VIEW;
+    const addIfValid = (Y, P) => {
+      if (Y >= yMin - 1e-6 && Y <= yMax + 1e-6 && P >= pMin - 1e-6 && P <= pMax + 1e-6) {
+        if (!pts.some(q => Math.hypot(q[0] - Y, q[1] - P) < 1e-3)) pts.push([Y, P]);
+      }
+    };
+    addIfValid(yMin, m * yMin + c);
+    addIfValid(yMax, m * yMax + c);
+    addIfValid((pMin - c) / m, pMin);
+    addIfValid((pMax - c) / m, pMax);
+    if (pts.length < 2) return null;
+    pts.sort((a, b) => a[0] - b[0]);
+    return { Y0: pts[0][0], P0: pts[0][1], Y1: pts[1][0], P1: pts[1][1] };
+  }
+
+  function getActiveShock() {
+    const id = (state.mode === 'practice') ? PRACTICE_ORDER[state.pIndex] : state.shockId;
+    const base = SHOCKS[id];
+    const useAccom = (state.mode === 'walkthrough' && base.hasPolicyChoice && state.policy === 'fed');
+    const lr = useAccom ? base.lrAccom : base.lr;
+    return { ...base, lr, useAccom };
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function renderGraph() {
+    const svg = document.getElementById('chart');
+    svg.innerHTML = '';
+
+    const sh = getActiveShock();
+    const isPractice = state.mode === 'practice';
+
+    // Determine effective stage (1=A only, 2=SR shown, 3=LR shown)
+    const stage = isPractice
+      ? (state.pStep === 1 ? 1 : (state.pStep <= 3 ? 2 : 3))
+      : state.step;
+
+    const A = intersect(0, 100, 100, 0);
+    const B = intersect(sh.sr.dAD, sh.sr.Ybar, sh.sr.EP, sh.sr.s);
+    const C = intersect(sh.lr.dAD, sh.lr.Ybar, sh.lr.EP, sh.lr.s);
+
+    // Interpolation factors for smooth animation
+    const tSR = (stage >= 2) ? (state.animPhase === 'sr' ? state.animT : 1.0) : 0.0;
+    const tLR = (stage >= 3) ? (state.animPhase === 'lr' ? state.animT : 1.0) : 0.0;
+
+    // Defs
+    const defs = el('defs', {}, svg);
+    const addMarker = (id, color) => {
+      const m = el('marker', {
+        id, viewBox: '0 0 10 10', refX: '8', refY: '5',
+        markerWidth: '6.5', markerHeight: '6.5', orient: 'auto-start-reverse'
+      }, defs);
+      el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: color }, m);
+    };
+    addMarker('arr-muted', '#5c6b7a');
+    addMarker('arr-blue', '#006fb9');
+    addMarker('arr-rust', '#c6532d');
+    addMarker('arr-green', '#257a5b');
+
+    const clip = el('clipPath', { id: 'plot-clip' }, defs);
+    el('rect', {
+      x: VIEW.padL, y: VIEW.padT,
+      width: VIEW.w - VIEW.padL - VIEW.padR,
+      height: VIEW.h - VIEW.padT - VIEW.padB
+    }, clip);
+
+    // Subtle background grid
+    const gGrid = el('g', {}, svg);
+    for (let v = 60; v <= 140; v += 20) {
+      el('line', { x1: toSX(v), y1: VIEW.padT, x2: toSX(v), y2: VIEW.h - VIEW.padB, stroke: '#eef2f6', 'stroke-width': 1 }, gGrid);
+      el('line', { x1: VIEW.padL, y1: toSY(v), x2: VIEW.w - VIEW.padR, y2: toSY(v), stroke: '#eef2f6', 'stroke-width': 1 }, gGrid);
+    }
+
+    // Axes
+    const gAxes = el('g', {}, svg);
+    const axY = VIEW.h - VIEW.padB;
+    el('line', { x1: VIEW.padL, y1: axY, x2: VIEW.w - VIEW.padR + 4, y2: axY, stroke: '#26333f', 'stroke-width': 1.8 }, gAxes);
+    el('line', { x1: VIEW.padL, y1: axY, x2: VIEW.padL, y2: VIEW.padT - 4, stroke: '#26333f', 'stroke-width': 1.8 }, gAxes);
+
+    // Axis titles cleanly clear of all tick labels and curves
+    addText('Real GDP (Y)', {
+      x: VIEW.w - VIEW.padR, y: axY + 56, 'text-anchor': 'end',
+      'font-size': 12.5, 'font-weight': 700, fill: '#26333f'
+    }, gAxes);
+    addText('Price Level (P)', {
+      x: VIEW.padL, y: VIEW.padT - 13, 'text-anchor': 'start',
+      'font-size': 12.5, 'font-weight': 700, fill: '#26333f'
+    }, gAxes);
+
+    const gPlot = el('g', { 'clip-path': 'url(#plot-clip)' }, svg);
+
+    // Helpers to draw curves
+    const drawLRAS = (Ybar, color, width, label, dashed = false) => {
+      const sx = toSX(Ybar);
+      el('line', {
+        x1: sx, y1: VIEW.padT + 2, x2: sx, y2: axY,
+        stroke: color, 'stroke-width': width,
+        'stroke-dasharray': dashed ? '6 4' : ''
+      }, gPlot);
+      // Place label cleanly above the top of the vertical LRAS line (outside plot clip)
+      addText(label, {
+        x: sx, y: VIEW.padT - 6, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 700, fill: color
+      }, gAxes);
+    };
+
+    const drawAD = (dAD, color, width, label) => {
+      // P = 200 + dAD - Y
+      const seg = clipLine(-1, 200 + dAD);
+      if (!seg) return;
+      el('line', {
+        x1: toSX(seg.Y0), y1: toSY(seg.P0), x2: toSX(seg.Y1), y2: toSY(seg.P1),
+        stroke: color, 'stroke-width': width
+      }, gPlot);
+      const lx = Math.min(seg.Y1 - 4, 142);
+      const ly = 200 + dAD - lx;
+      addText(label, {
+        x: toSX(lx) + 4, y: toSY(ly) - 6, 'text-anchor': 'start',
+        'font-size': 12.2, 'font-weight': 700, fill: color,
+        stroke: '#fff', 'stroke-width': 3.5, 'paint-order': 'stroke'
+      }, gPlot);
+    };
+
+    const drawSRAS = (Ybar, EP, s, color, width, label, dashed = false) => {
+      // P = Y + (EP - Ybar + s)
+      const c = EP - Ybar + s;
+      const seg = clipLine(1, c);
+      if (!seg) return;
+      el('line', {
+        x1: toSX(seg.Y0), y1: toSY(seg.P0), x2: toSX(seg.Y1), y2: toSY(seg.P1),
+        stroke: color, 'stroke-width': width,
+        'stroke-dasharray': dashed ? '7 4' : ''
+      }, gPlot);
+      const lx = Math.min(seg.Y1 - 5, 141);
+      const ly = lx + c;
+      addText(label, {
+        x: toSX(lx) - 6, y: toSY(ly) - 7, 'text-anchor': 'end',
+        'font-size': 12.2, 'font-weight': 700, fill: color,
+        stroke: '#fff', 'stroke-width': 3.5, 'paint-order': 'stroke'
+      }, gPlot);
+    };
+
+    const drawShiftArrow = (Y1, P1, Y2, P2, color, markerId) => {
+      const x1 = toSX(Y1), y1 = toSY(P1), x2 = toSX(Y2), y2 = toSY(P2);
+      const dx = x2 - x1, dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 10) return;
+      const pad = 0.18;
+      el('line', {
+        x1: x1 + dx * pad, y1: y1 + dy * pad,
+        x2: x1 + dx * (1 - pad), y2: y1 + dy * (1 - pad),
+        stroke: color, 'stroke-width': 2.1, 'marker-end': `url(#${markerId})`
+      }, gPlot);
+    };
+
+    // Determine which curves changed in SR and LR
+    const srMovesAD = sh.sr.dAD !== 0;
+    const srMovesLRAS = sh.sr.Ybar !== 100;
+    const srMovesSRAS = (sh.sr.s !== 0) || (sh.sr.Ybar !== 100);
+
+    const lrMovesAD = sh.lr.dAD !== sh.sr.dAD;
+    const lrMovesSRAS = (sh.lr.EP !== sh.sr.EP);
+    const lrReturnsSRAS = lrMovesSRAS && (sh.lr.EP - sh.lr.Ybar + sh.lr.s === 0);
+
+    // 1) Draw baseline curves (muted if superseded)
+    const lrasMuted = stage >= 2 && srMovesLRAS;
+    const adMuted = (stage >= 2 && srMovesAD) || (stage >= 3 && lrMovesAD);
+    const sras1Muted = (stage >= 2 && srMovesSRAS) || (stage >= 3 && lrMovesSRAS && !lrReturnsSRAS);
+
+    drawLRAS(100, lrasMuted ? '#9aa5b1' : '#26333f', lrasMuted ? 1.5 : 2.3, srMovesLRAS ? 'LRAS₁' : 'LRAS');
+    drawAD(0, adMuted ? '#9aa5b1' : '#006fb9', adMuted ? 1.5 : 2.5, (srMovesAD || lrMovesAD) ? 'AD₁' : 'AD');
+    drawSRAS(100, 100, 0, sras1Muted ? '#9aa5b1' : '#c6532d', sras1Muted ? 1.5 : 2.5, (srMovesSRAS || lrMovesSRAS) ? 'SRAS₁' : 'SRAS');
+
+    // 2) Draw SR shifted curves (stage >= 2)
+    if (stage >= 2) {
+      if (srMovesLRAS) {
+        const curYbar = lerp(100, sh.sr.Ybar, tSR);
+        drawLRAS(curYbar, '#26333f', 2.4, 'LRAS₂');
+        if (tSR > 0.7) drawShiftArrow(100, 138, sh.sr.Ybar, 138, '#5c6b7a', 'arr-muted');
+      }
+      if (srMovesAD) {
+        const curDAD = lerp(0, sh.sr.dAD, tSR);
+        const adColor = '#006fb9';
+        drawAD(curDAD, adColor, 2.7, 'AD₂');
+        if (tSR > 0.7) {
+          const Pmid = 128;
+          drawShiftArrow(200 - Pmid, Pmid, 200 + sh.sr.dAD - Pmid, Pmid, '#006fb9', 'arr-blue');
+        }
+      }
+      if (srMovesSRAS) {
+        const curYbar = lerp(100, sh.sr.Ybar, tSR);
+        const curS = lerp(0, sh.sr.s, tSR);
+        const sras2Muted = (stage >= 3 && lrMovesSRAS);
+        drawSRAS(curYbar, 100, curS, sras2Muted ? '#9aa5b1' : '#c6532d', sras2Muted ? 1.6 : 2.7, 'SRAS₂');
+        if (tSR > 0.7) {
+          const Ymid = 76;
+          const P1 = Ymid;
+          const P2 = Ymid + (100 - sh.sr.Ybar + sh.sr.s);
+          drawShiftArrow(Ymid, P1, Ymid, P2, '#c6532d', 'arr-rust');
+        }
+      }
+    }
+
+    // 3) Draw LR adjustment curves (stage >= 3)
+    if (stage >= 3) {
+      if (lrMovesAD) {
+        const curDAD = lerp(sh.sr.dAD, sh.lr.dAD, tLR);
+        drawAD(curDAD, '#257a5b', 2.8, 'AD₂ (Fed)');
+        if (tLR > 0.7) {
+          const Pmid = 72;
+          drawShiftArrow(200 + sh.sr.dAD - Pmid, Pmid, 200 + sh.lr.dAD - Pmid, Pmid, '#257a5b', 'arr-green');
+        }
+      }
+      if (lrMovesSRAS) {
+        const curEP = lerp(sh.sr.EP, sh.lr.EP, tLR);
+        const lbl = lrReturnsSRAS ? 'SRAS₁ (returns)' : (srMovesSRAS ? 'SRAS₃' : 'SRAS₂');
+        drawSRAS(sh.lr.Ybar, curEP, sh.lr.s, '#257a5b', 2.8, lbl, lrReturnsSRAS);
+        if (tLR > 0.7) {
+          const Ymid = sh.lr.Ybar > 100 ? 132 : (sh.lr.Ybar < 100 ? 70 : 128);
+          const Pfrom = Ymid + (sh.sr.EP - sh.sr.Ybar + sh.sr.s);
+          const Pto   = Ymid + (sh.lr.EP - sh.lr.Ybar + sh.lr.s);
+          drawShiftArrow(Ymid, Pfrom, Ymid, Pto, '#257a5b', 'arr-green');
+        }
+      }
+    }
+
+    // 4) Equilibria points A, B, C + clean collision-free axis projections
+    const gPts = el('g', {}, svg);
+    const yTicks = [];
+    const pTicks = [];
+
+    const drawEq = (pt, letter, color, yLabel, pLabel, offset) => {
+      const sx = toSX(pt.Y), sy = toSY(pt.P);
+      el('line', { x1: sx, y1: sy, x2: sx, y2: axY, stroke: color, 'stroke-width': 1.25, 'stroke-dasharray': '3 3', opacity: 0.72 }, gPts);
+      el('line', { x1: VIEW.padL, y1: sy, x2: sx, y2: sy, stroke: color, 'stroke-width': 1.25, 'stroke-dasharray': '3 3', opacity: 0.72 }, gPts);
+      el('circle', { cx: sx, cy: sy, r: 6.2, fill: color, stroke: '#fff', 'stroke-width': 2.2 }, gPts);
+      addText(letter, {
+        x: sx + offset.dx, y: sy + offset.dy,
+        'font-size': 15, 'font-weight': 800, fill: color,
+        stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke'
+      }, gPts);
+      yTicks.push({ pos: sx, text: yLabel, color });
+      pTicks.push({ pos: sy, text: pLabel, color });
+    };
+
+    const showB = stage >= 2 && tSR > 0.92;
+    const showC = stage >= 3 && tLR > 0.92;
+    const cEqualsA = showC && Math.hypot(C.Y - A.Y, C.P - A.P) < 0.5;
+
+    drawEq(A, cEqualsA ? 'A = C' : 'A', '#26333f', srMovesLRAS ? 'Ȳ₁' : 'Ȳ', 'P₀', { dx: -16, dy: -11 });
+    if (showB) {
+      const bOff = B.Y >= A.Y ? { dx: 11, dy: -9 } : { dx: -19, dy: -9 };
+      drawEq(B, 'B', '#c6532d', 'Y_SR', 'P_SR', bOff);
+    }
+    if (showC && !cEqualsA) {
+      const cOff = C.P >= A.P ? { dx: -17, dy: -11 } : { dx: 11, dy: 15 };
+      const yLbl = (C.Y === 100) ? '' : 'Ȳ₂';
+      drawEq(C, 'C', '#257a5b', yLbl, 'P_LR', cOff);
+    }
+
+    // Deduplicate & render axis projection labels without overlaps
+    const renderAxisTicks = (items, isX) => {
+      const filtered = items.filter(i => i.text);
+      filtered.sort((a, b) => a.pos - b.pos);
+      const merged = [];
+      for (const it of filtered) {
+        const prev = merged[merged.length - 1];
+        if (prev && Math.abs(it.pos - prev.pos) < 8) {
+          if (!prev.text.includes(it.text)) prev.text = `${prev.text}`;
+        } else {
+          merged.push({ ...it });
+        }
+      }
+      // Nudge close distinct ticks apart
+      const minGap = isX ? 34 : 16;
+      for (let i = 1; i < merged.length; i++) {
+        if (merged[i].pos - merged[i - 1].pos < minGap) {
+          const mid = (merged[i].pos + merged[i - 1].pos) / 2;
+          merged[i - 1].pos = mid - minGap / 2;
+          merged[i].pos = mid + minGap / 2;
+        }
+      }
+      for (const m of merged) {
+        if (isX) {
+          addText(m.text, { x: m.pos, y: axY + 21, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: m.color }, gPts);
+        } else {
+          addText(m.text, { x: VIEW.padL - 8, y: m.pos + 4, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: m.color }, gPts);
+        }
+      }
+    };
+
+    renderAxisTicks(yTicks, true);
+    renderAxisTicks(pTicks, false);
+
+    updateMetrics(sh, stage, isPractice);
+  }
+
+  function dirText(dir, kind) {
+    if (kind === 'y') {
+      if (dir === 'up') return '↑ Increases';
+      if (dir === 'down') return '↓ Decreases';
+      return '→ Returns to Ȳ';
+    }
+    if (dir === 'up') return '↑ Rises';
+    if (dir === 'down') return '↓ Falls';
+    return '→ Returns to P₀';
+  }
+
+  function updateMetrics(sh, stage, isPractice) {
+    const set = (id, t) => { document.getElementById(id).textContent = t; };
+    const revealSR = isPractice ? (state.pStep >= 3) : (stage >= 2);
+    const revealLR = isPractice ? (state.pStep >= 4) : (stage >= 3);
+
+    if (!revealSR) {
+      set('m-sry', isPractice && state.pStep === 2 ? '?' : '—');
+      set('m-srp', isPractice && state.pStep === 2 ? '?' : '—');
+      set('m-sry-note', 'At point B');
+      set('m-srp-note', 'At point B');
+    } else {
+      set('m-sry', dirText(sh.sr.yDir, 'y'));
+      set('m-srp', dirText(sh.sr.pDir, 'p'));
+      set('m-sry-note', sh.sr.yDir === 'up' ? 'Boom / low unemployment' : 'Recession / high unemployment');
+      set('m-srp-note', sh.sr.pDir === 'up' ? 'Upward price pressure' : 'Downward price pressure');
+    }
+
+    if (!revealLR) {
+      set('m-lry', isPractice && state.pStep === 3 ? '?' : '—');
+      set('m-lrp', isPractice && state.pStep === 3 ? '?' : '—');
+      set('m-lry-note', 'At point C');
+      set('m-lrp-note', 'At point C');
+    } else {
+      set('m-lry', sh.lr.yDir === 'same' ? '→ Back to Ȳ' : (sh.lr.yDir === 'up' ? '↑ New Higher Ȳ₂' : '↓ New Lower Ȳ₂'));
+      set('m-lrp', sh.lr.pDir === 'same' ? '→ Back to P₀' : (sh.lr.pDir === 'up' ? '↑ Permanently Higher' : '↓ Permanently Lower'));
+      set('m-lry-note', sh.lr.yDir === 'same' ? 'At natural output Ȳ' : 'Permanent capacity shift');
+      set('m-lrp-note', sh.useAccom || sh.id === 'oil_up_fed' ? 'Cost of Fed accommodation' : 'After EP adjusts');
+    }
+  }
+
+  /* =========================================================================
+   * 5. WALKTHROUGH NARRATIVE & ANIMATION
+   * ========================================================================= */
+  function buildMechanismBox(sh, step) {
+    // Only show when SRAS adjustment or SR upward-sloping response is central
+    if (step === 3 && sh.useAccom) return '';
+    const epRises = sh.lr.EP > sh.sr.EP;
+    const isSR = (step === 2);
+
+    let stickyText = '';
+    let lucasText = '';
+
+    if (isSR) {
+      if (sh.sr.curve === 'AD') {
+        const up = sh.sr.pDir === 'up';
+        stickyText = up
+          ? '<strong>Sticky-Price lens:</strong> Some firms already printed catalogs/menus based on <em>EP = P₀</em>. When overall prices rise (<em>P &gt; EP</em>), those sticky-price firms look unusually cheap—so buyers flood them and they expand production (<em>Y &gt; Ȳ</em>).'
+          : '<strong>Sticky-Price lens:</strong> Some firms are locked into catalog/menu prices set at <em>EP = P₀</em>. When overall prices fall (<em>P &lt; EP</em>), those sticky-price firms look overpriced—so sales drop and they cut production (<em>Y &lt; Ȳ</em>).';
+        lucasText = up
+          ? '<strong>Imperfect-Info (Lucas) lens:</strong> Each producer sees their <em>own</em> price rise right away, but can’t yet tell if it’s general inflation or higher demand specifically for their good. Partly fooled into thinking their relative price rose, they produce more (<em>Y &gt; Ȳ</em>).'
+          : '<strong>Imperfect-Info (Lucas) lens:</strong> Each producer sees their <em>own</em> price fall, but can’t yet tell if all prices fell or demand specifically for their good collapsed. Partly fooled into thinking their relative price dropped, they cut output (<em>Y &lt; Ȳ</em>).';
+      } else if (sh.sr.curve === 'SRAS') {
+        const adv = sh.sr.s > 0;
+        stickyText = adv
+          ? '<strong>Sticky-Price lens:</strong> Even before expected prices change, a surge in energy/input costs raises firms’ desired price at every output level—pushing <strong>SRAS up/left</strong> immediately.'
+          : '<strong>Sticky-Price lens:</strong> Lower energy/input costs reduce firms’ desired price at every output level—pushing <strong>SRAS down/right</strong> immediately.';
+        lucasText = adv
+          ? '<strong>Imperfect-Info (Lucas) lens:</strong> Higher input costs raise marginal costs for every producer, so at any given price level they supply less output—shifting <strong>SRAS up/left</strong> even with <em>EP</em> unchanged.'
+          : '<strong>Imperfect-Info (Lucas) lens:</strong> Lower input costs reduce marginal costs for every producer, so at any given price level they supply more output—shifting <strong>SRAS down/right</strong> even with <em>EP</em> unchanged.';
+      } else {
+        const boom = sh.sr.Ybar > 100;
+        stickyText = boom
+          ? '<strong>Sticky-Price lens:</strong> Higher productivity raises potential output <em>Ȳ</em>, shifting both LRAS and SRAS right. Because sticky-price firms haven’t lowered <em>EP</em> yet, actual prices only fall partway in the short run.'
+          : '<strong>Sticky-Price lens:</strong> Lower capacity reduces potential output <em>Ȳ</em>, shifting both LRAS and SRAS left. Because sticky-price firms haven’t raised <em>EP</em> yet, actual prices only rise partway in the short run.';
+        lucasText = boom
+          ? '<strong>Imperfect-Info (Lucas) lens:</strong> Higher productivity shifts <em>Ȳ</em> right, pushing actual <em>P</em> down below <em>EP</em>. Producers temporarily mistake part of that price drop for weak demand for their own good, holding <em>Y</em> below the new <em>Ȳ₂</em>.'
+          : '<strong>Imperfect-Info (Lucas) lens:</strong> Lower capacity shifts <em>Ȳ</em> left, pushing actual <em>P</em> up above <em>EP</em>. Producers temporarily mistake part of that price jump for strong demand for their own good, keeping <em>Y</em> above the new <em>Ȳ₂</em>.';
+      }
+    } else {
+      // Step 3: WHY DOES SRAS SHIFT IN THE LONG RUN?
+      if (epRises) {
+        stickyText = '<strong>Sticky-Price lens (why SRAS shifts up/left):</strong> When firms finally reprint catalogs and renegotiate contracts, they see actual prices are higher than expected (<em>P &gt; EP</em>). They raise their expected price level (<em>EP ↑</em>) and reset their own prices higher—so at any given <em>P</em>, they supply <em>less</em> output. That shifts the entire <strong>SRAS curve up/left</strong> until <em>P = EP</em> again.';
+        lucasText = '<strong>Imperfect-Info / Lucas lens (why SRAS shifts up/left):</strong> Over time, producers notice that <em>everyone’s</em> prices rose—their relative price never actually improved! They update their expected price level upward (<em>EP ↑</em>) and stop overproducing. At any given <em>P</em>, output is lower—shifting the entire <strong>SRAS curve up/left</strong> until <em>P = EP</em> and <em>Y = Ȳ</em>.';
+      } else {
+        stickyText = '<strong>Sticky-Price lens (why SRAS shifts down/right):</strong> When firms finally reprint menus and renew contracts, they see actual prices are below expectations (<em>P &lt; EP</em>) and sales are sluggish. They lower their expected price level (<em>EP ↓</em>) and cut their preset prices—so at any given <em>P</em>, they supply <em>more</em> output. That shifts the entire <strong>SRAS curve down/right</strong> until <em>P = EP</em> again.';
+        lucasText = '<strong>Imperfect-Info / Lucas lens (why SRAS shifts down/right):</strong> Over time, producers realize that <em>all</em> prices fell together—their good didn’t lose relative value! They revise expected prices downward (<em>EP ↓</em>) and resume normal production. At any given <em>P</em>, output is higher—shifting the entire <strong>SRAS curve down/right</strong> until <em>P = EP</em> and <em>Y = Ȳ</em>.';
+      }
+    }
+
+    const heading = isSR ? 'Inside SRAS (Why Y Changes in the SR)' : 'Why Does SRAS Shift? (Pick a Framework)';
+    return `
+      <div class="mech-box">
+        <div class="mech-head">
+          <span class="mech-title">${heading}</span>
+          <div class="mech-tabs" role="group" aria-label="SRAS theoretical framework">
+            <button type="button" class="mech-tab ${state.asModel === 'sticky' ? 'active' : ''}" data-asmodel="sticky">Sticky Prices</button>
+            <button type="button" class="mech-tab ${state.asModel === 'lucas' ? 'active' : ''}" data-asmodel="lucas">Imperfect Info (Lucas)</button>
+          </div>
+        </div>
+        <div class="mech-body">${state.asModel === 'sticky' ? stickyText : lucasText}</div>
+      </div>
+    `;
+  }
+
+  function renderNarrative() {
+    const sh = getActiveShock();
+    const card = document.getElementById('narrative-card');
+    const tag = document.getElementById('nar-tag');
+    const title = document.getElementById('nar-title');
+    const body = document.getElementById('nar-body');
+    const replay = document.getElementById('btn-replay');
+    const polBar = document.getElementById('policy-bar');
+
+    card.classList.remove('sr', 'lr');
+    replay.classList.toggle('hidden', state.step === 1);
+    polBar.classList.toggle('hidden', !(state.mode === 'walkthrough' && sh.hasPolicyChoice));
+
+    if (state.step === 1) {
+      tag.textContent = 'Step 1 · Starting Point';
+      title.textContent = `Initial Long-Run Equilibrium (A) — ${sh.title}`;
+      body.innerHTML = `
+        <p>The economy starts in long-run equilibrium at point <strong>A</strong>, where <strong>AD₁</strong>, <strong>SRAS₁</strong>, and <strong>LRAS</strong> all intersect.</p>
+        <p>Output equals its natural level (<strong>Y = Ȳ</strong>), unemployment is at its natural rate, and actual prices match expected prices (<strong>P = EP = P₀</strong>).</p>
+        <div class="callout-box"><strong>Ready?</strong> Click <strong>Next Step →</strong> to hit the economy with: <em>${sh.title}</em>.</div>
+      `;
+    } else if (state.step === 2) {
+      card.classList.add('sr');
+      tag.textContent = 'Step 2 · Short-Run Impact (A → B)';
+      title.textContent = `Short Run: ${sh.title}`;
+      body.innerHTML = `
+        <p>${sh.srWhy}</p>
+        <p>${sh.srResult}</p>
+        ${buildMechanismBox(sh, 2)}
+        <div class="callout-box"><strong>Why isn’t B permanent?</strong> At point B, ${sh.sr.Ybar !== 100 ? 'actual prices no longer match expected prices and output hasn’t reached the new Ȳ₂ yet' : 'output is away from Ȳ and actual prices differ from expected prices (P ≠ EP)'}. Click <strong>Next Step →</strong> to see why SRAS shifts in the long run.</div>
+      `;
+    } else {
+      card.classList.add('lr');
+      tag.textContent = 'Step 3 · Long-Run Outcome (B → C)';
+      title.textContent = sh.useAccom ? 'Long Run: Fed Accommodates the Supply Shock' : 'Long Run: Prices & Expectations Adjust';
+      const why = sh.useAccom ? sh.lrWhyAccom : sh.lrWhy;
+      const res = sh.useAccom ? sh.lrResultAccom : sh.lrResult;
+      body.innerHTML = `
+        <p>${why}</p>
+        <p>${res}</p>
+        ${buildMechanismBox(sh, 3)}
+        <div class="callout-box"><strong>Exam takeaway:</strong> ${sh.category === 'demand'
+          ? 'Demand shocks move Y only in the short run. In the long run, changing <strong>EP</strong> shifts <strong>SRAS</strong> to restore Ȳ—never shift AD back unless a new policy happens!'
+          : (sh.category === 'temp_supply'
+              ? 'Try toggling <strong>No Policy</strong> vs. <strong>Fed Accommodates</strong> above the graph to compare Mankiw’s two long-run paths out of stagflation.'
+              : 'Permanent real shocks are the only shocks that move <strong>LRAS</strong>—and in Mankiw Ch. 14, SRAS shifts right alongside LRAS in the short run and finishes adjusting as EP catches up.')}
+        </div>
+      `;
+    }
+
+    // Wire up mechanism switcher buttons freshly rendered inside narrative
+    body.querySelectorAll('.mech-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.asModel = btn.dataset.asmodel;
+        renderNarrative();
+      });
+    });
+  }
+
+  function runAnimation(phase) {
+    if (state.animFrame) cancelAnimationFrame(state.animFrame);
+    state.animPhase = phase;
+    state.animT = 0;
+    const duration = 680;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const u = Math.min(1, (now - t0) / duration);
+      state.animT = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      renderGraph();
+      if (u < 1) {
+        state.animFrame = requestAnimationFrame(tick);
+      } else {
+        state.animPhase = 'none';
+        state.animT = 1.0;
+        state.animFrame = null;
+        renderGraph();
+      }
+    };
+    state.animFrame = requestAnimationFrame(tick);
+  }
+
+  function setStep(s, animate = false) {
+    state.step = Math.max(1, Math.min(3, s));
+    document.querySelectorAll('.step-pill').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.step) === state.step);
+    });
+    document.getElementById('btn-prev-step').disabled = (state.step === 1);
+    document.getElementById('btn-next-step').disabled = (state.step === 3);
+    renderNarrative();
+    if (animate && state.step === 2) runAnimation('sr');
+    else if (animate && state.step === 3) runAnimation('lr');
+    else { state.animPhase = 'none'; state.animT = 1.0; renderGraph(); }
+  }
+
+  /* =========================================================================
+   * 6. EXAM PRACTICE MODE
+   * ========================================================================= */
+  function setFeedback(id, type, html) {
+    const fb = document.getElementById(id);
+    fb.className = `feedback ${type}`;
+    fb.innerHTML = html;
+  }
+
+  function loadPractice(idx) {
+    state.pIndex = (idx + PRACTICE_ORDER.length) % PRACTICE_ORDER.length;
+    state.pStep = 1;
+    state.animPhase = 'none';
+    state.animT = 1.0;
+
+    const sh = getActiveShock();
+    document.getElementById('practice-scenario-tag').textContent = `Prompt ${state.pIndex + 1} of ${PRACTICE_ORDER.length}`;
+    document.getElementById('practice-scenario-title').textContent = sh.title;
+    document.getElementById('practice-prompt').textContent = sh.prompt;
+
+    ['pstep-1', 'pstep-2', 'pstep-3'].forEach((id, i) => {
+      const box = document.getElementById(id);
+      box.classList.remove('done', 'locked');
+      if (i > 0) box.classList.add('locked');
+    });
+    document.getElementById('pstatus-1').textContent = 'Your turn';
+    document.getElementById('pstatus-2').textContent = 'Locked';
+    document.getElementById('pstatus-3').textContent = 'Locked';
+
+    ['p-sr-curve', 'p-sr-dir', 'p-sr-y', 'p-sr-p', 'p-lr-move', 'p-lr-y', 'p-lr-p'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    ['pfb-1', 'pfb-2', 'pfb-3'].forEach(id => {
+      const fb = document.getElementById(id);
+      fb.className = 'feedback hidden';
+      fb.textContent = '';
+    });
+
+    updateScore();
+    renderGraph();
+  }
+
+  function updateScore() {
+    document.getElementById('practice-score').textContent =
+      `Solved: ${state.pSolvedSet.size} / ${PRACTICE_ORDER.length} prompts`;
+  }
+
+  function checkPracticeStep1() {
+    if (state.pStep !== 1) return;
+    const sh = getActiveShock();
+    const curve = document.getElementById('p-sr-curve').value;
+    const dir = document.getElementById('p-sr-dir').value;
+
+    if (!curve || !dir) {
+      setFeedback('pfb-1', 'info', 'Pick both which curve(s) shift AND which direction.');
+      return;
+    }
+
+    if (curve !== sh.sr.curve) {
+      let msg = '';
+      if (curve === 'LRAS' && sh.sr.curve === 'AD') {
+        msg = '<strong>Careful!</strong> Spending, money, or velocity shocks shift <strong>AD</strong>, never LRAS. Long-run potential output Ȳ only changes with capital, labor, or technology.';
+      } else if (curve === 'LRAS' && sh.sr.curve === 'BOTH_AS') {
+        msg = '<strong>Almost!</strong> Under our Mankiw Ch. 14 rule (<em>Y = Ȳ + α(P − EP)</em>), a permanent shift in Ȳ shifts <strong>both LRAS and SRAS together</strong> in the short run.';
+      } else if ((curve === 'LRAS' || curve === 'BOTH_AS') && sh.sr.curve === 'SRAS') {
+        msg = '<strong>Check the AS rule:</strong> A temporary oil/cost shock does not permanently alter capital or technology—so LRAS stays fixed and <strong>SRAS only</strong> shifts.';
+      } else if (curve === 'SRAS' && sh.sr.curve === 'AD') {
+        msg = '<strong>Not SRAS!</strong> This shock changes aggregate spending (AD), not firms’ short-run production costs.';
+      } else if (curve === 'AD' && sh.sr.curve !== 'AD') {
+        msg = '<strong>Not AD!</strong> This shock hits firms’ production costs or productive capacity—an aggregate <em>supply</em> shift, not a demand shift.';
+      } else {
+        msg = '<strong>Not quite the right curve.</strong> Re-check whether this is a demand shock (AD), temporary cost shock (SRAS only), or permanent capacity shock (Both LRAS &amp; SRAS).';
+      }
+      setFeedback('pfb-1', 'err', msg);
+      return;
+    }
+
+    if (dir !== sh.sr.dir) {
+      const msg = sh.sr.curve === 'AD'
+        ? `<strong>Right curve, wrong direction!</strong> Does this shock increase spending (shift AD <em>right</em>) or decrease spending (shift AD <em>left</em>)?`
+        : (sh.sr.curve === 'SRAS'
+            ? `<strong>Right curve, wrong direction!</strong> Higher production costs shift SRAS <em>up/left</em>; lower costs shift SRAS <em>down/right</em>.`
+            : `<strong>Right curves, wrong direction!</strong> Higher productive capacity shifts LRAS &amp; SRAS <em>right</em>; lower capacity shifts them <em>left</em>.`);
+      setFeedback('pfb-1', 'err', msg);
+      return;
+    }
+
+    setFeedback('pfb-1', 'ok', '<strong>Correct shift!</strong> Watch the curve move on the graph to form Short-Run Equilibrium <strong>B</strong>, then answer Step 2.');
+    document.getElementById('pstep-1').classList.add('done');
+    document.getElementById('pstatus-1').textContent = 'Correct ✓';
+
+    state.pStep = 2;
+    document.getElementById('pstep-2').classList.remove('locked');
+    document.getElementById('pstatus-2').textContent = 'Your turn';
+    runAnimation('sr');
+  }
+
+  function checkPracticeStep2() {
+    if (state.pStep !== 2) return;
+    const sh = getActiveShock();
+    const y = document.getElementById('p-sr-y').value;
+    const p = document.getElementById('p-sr-p').value;
+
+    if (!y || !p) {
+      setFeedback('pfb-2', 'info', 'Select both Short-Run Output (Y) and Short-Run Price Level (P).');
+      return;
+    }
+
+    const errs = [];
+    if (y !== sh.sr.yDir) errs.push(`<strong>Check Y:</strong> Compare point B to point A along the horizontal axis (Real GDP). Did Y move right (increase) or left (decrease)?`);
+    if (p !== sh.sr.pDir) errs.push(`<strong>Check P:</strong> Compare point B to point A along the vertical axis (Price Level). Did P move up (increase) or down (decrease)?`);
+
+    if (errs.length) {
+      setFeedback('pfb-2', 'err', errs.join('<br>'));
+      return;
+    }
+
+    setFeedback('pfb-2', 'ok', '<strong>Spot on!</strong> Now think through Step 3: what happens in the <strong>long run</strong> as wages, prices, and expectations adjust (or policy responds)?');
+    document.getElementById('pstep-2').classList.add('done');
+    document.getElementById('pstatus-2').textContent = 'Correct ✓';
+
+    state.pStep = 3;
+    document.getElementById('pstep-3').classList.remove('locked');
+    document.getElementById('pstatus-3').textContent = 'Your turn';
+    renderGraph();
+  }
+
+  function checkPracticeStep3() {
+    if (state.pStep !== 3) return;
+    const sh = getActiveShock();
+    const move = document.getElementById('p-lr-move').value;
+    const lry = document.getElementById('p-lr-y').value;
+    const lrp = document.getElementById('p-lr-p').value;
+
+    if (!move || !lry || !lrp) {
+      setFeedback('pfb-3', 'info', 'Fill in all three long-run fields before checking.');
+      return;
+    }
+
+    const errs = [];
+    if (move !== sh.lr.move) {
+      if (move === 'AD_back') {
+        errs.push('<strong>Classic exam trap!</strong> Without a new policy change, <strong>AD never shifts back</strong> on its own. Self-correction happens because expected prices (EP) adjust—whether sticky-price firms reprint menus or Lucas producers realize all prices changed—which shifts <strong>SRAS</strong>.');
+      } else if (move === 'LRAS_follows') {
+        errs.push('<strong>Careful!</strong> LRAS is pinned down by real productive capacity (capital, labor, tech)—it does not chase short-run fluctuations.');
+      } else if (sh.lr.move === 'AD_right') {
+        errs.push('<strong>Re-read the prompt:</strong> This scenario specifically asks what happens when the <em>Fed accommodates</em> the supply shock by expanding M—which shifts <strong>AD right</strong>.');
+      } else if (sh.lr.move === 'SRAS_up') {
+        errs.push('<strong>Wrong LR direction:</strong> At B, actual prices exceed expectations (P > EP). As firms reset sticky prices higher (or Lucas producers realize all prices rose and raise EP), <strong>SRAS shifts up/left</strong>.');
+      } else {
+        errs.push('<strong>Wrong LR direction:</strong> At B, actual prices are below expectations (P < EP) with slack in the economy. As firms reset sticky prices lower (or Lucas producers realize all prices fell and lower EP), <strong>SRAS shifts down/right</strong>.');
+      }
+    }
+    if (lry !== sh.lr.yDir) {
+      errs.push(sh.lr.yDir === 'same'
+        ? '<strong>Check LR Output:</strong> Because LRAS did not move, long-run output must return to original <strong>Ȳ</strong>.'
+        : '<strong>Check LR Output:</strong> Because LRAS shifted permanently, long-run output settles at the new <strong>Ȳ₂</strong>.');
+    }
+    if (lrp !== sh.lr.pDir) {
+      errs.push('<strong>Check LR Price Level:</strong> Trace where the final curve intersects LRAS (point C) compared to starting price P₀ at point A.');
+    }
+
+    if (errs.length) {
+      setFeedback('pfb-3', 'err', errs.join('<br>'));
+      return;
+    }
+
+    state.pStep = 4;
+    state.pSolvedSet.add(state.pIndex);
+    document.getElementById('pstep-3').classList.add('done');
+    document.getElementById('pstatus-3').textContent = 'Complete ✓';
+    setFeedback('pfb-3', 'ok', '<strong>Nailed it!</strong> Watch the long-run adjustment move the economy to point <strong>C</strong>. Try the next exam prompt when ready!');
+    updateScore();
+    runAnimation('lr');
+  }
+
+  function revealPracticeSolution() {
+    const sh = getActiveShock();
+    state.pStep = 4;
+    ['pstep-1', 'pstep-2', 'pstep-3'].forEach((id, i) => {
+      const box = document.getElementById(id);
+      box.classList.remove('locked');
+      box.classList.add('done');
+      document.getElementById(`pstatus-${i + 1}`).textContent = 'Revealed';
+    });
+    document.getElementById('p-sr-curve').value = sh.sr.curve;
+    document.getElementById('p-sr-dir').value = sh.sr.dir;
+    document.getElementById('p-sr-y').value = sh.sr.yDir;
+    document.getElementById('p-sr-p').value = sh.sr.pDir;
+    document.getElementById('p-lr-move').value = sh.lr.move;
+    document.getElementById('p-lr-y').value = sh.lr.yDir;
+    document.getElementById('p-lr-p').value = sh.lr.pDir;
+
+    setFeedback('pfb-3', 'info', '<strong>Solution revealed on the graph above.</strong> Review the SR (A → B) and LR (B → C) transitions, then click <em>Reset</em> or try the next prompt.');
+    state.animPhase = 'none';
+    state.animT = 1.0;
+    renderGraph();
+  }
+
+  /* =========================================================================
+   * 7. EVENT WIRING
+   * ========================================================================= */
+  function switchMode(mode) {
+    state.mode = mode;
+    const isWalk = mode === 'walkthrough';
+    document.getElementById('tab-walkthrough').classList.toggle('active', isWalk);
+    document.getElementById('tab-walkthrough').setAttribute('aria-selected', String(isWalk));
+    document.getElementById('tab-practice').classList.toggle('active', !isWalk);
+    document.getElementById('tab-practice').setAttribute('aria-selected', String(!isWalk));
+
+    document.getElementById('walkthrough-step-bar').classList.toggle('hidden', !isWalk);
+    document.getElementById('walkthrough-panel').classList.toggle('hidden', !isWalk);
+    document.getElementById('practice-header-bar').classList.toggle('hidden', isWalk);
+    document.getElementById('practice-panel').classList.toggle('hidden', isWalk);
+
+    if (isWalk) {
+      setStep(state.step, false);
+    } else {
+      document.getElementById('policy-bar').classList.add('hidden');
+      loadPractice(state.pIndex);
+    }
+  }
+
+  document.getElementById('tab-walkthrough').addEventListener('click', () => switchMode('walkthrough'));
+  document.getElementById('tab-practice').addEventListener('click', () => switchMode('practice'));
+
+  document.querySelectorAll('.step-pill').forEach(b => {
+    b.addEventListener('click', () => setStep(Number(b.dataset.step), true));
+  });
+  document.getElementById('btn-prev-step').addEventListener('click', () => setStep(state.step - 1, false));
+  document.getElementById('btn-next-step').addEventListener('click', () => setStep(state.step + 1, true));
+  document.getElementById('btn-replay').addEventListener('click', () => {
+    if (state.step === 2) runAnimation('sr');
+    else if (state.step === 3) runAnimation('lr');
+  });
+
+  document.querySelectorAll('.shock-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.shockId = btn.dataset.shock;
+      state.policy = 'none';
+      document.getElementById('pol-none').classList.add('active');
+      document.getElementById('pol-fed').classList.remove('active');
+      document.querySelectorAll('.shock-btn').forEach(b => b.classList.toggle('active', b === btn));
+      setStep(1, false);
+    });
+  });
+
+  document.getElementById('pol-none').addEventListener('click', () => {
+    state.policy = 'none';
+    document.getElementById('pol-none').classList.add('active');
+    document.getElementById('pol-fed').classList.remove('active');
+    renderNarrative();
+    if (state.step === 3) runAnimation('lr'); else renderGraph();
+  });
+  document.getElementById('pol-fed').addEventListener('click', () => {
+    state.policy = 'fed';
+    document.getElementById('pol-fed').classList.add('active');
+    document.getElementById('pol-none').classList.remove('active');
+    renderNarrative();
+    if (state.step === 3) runAnimation('lr'); else renderGraph();
+  });
+
+  // Practice buttons
+  document.getElementById('btn-check-p1').addEventListener('click', checkPracticeStep1);
+  document.getElementById('btn-hint-p1').addEventListener('click', () => {
+    setFeedback('pfb-1', 'info', `<strong>Hint:</strong> ${getActiveShock().hint1}`);
+  });
+  document.getElementById('btn-check-p2').addEventListener('click', checkPracticeStep2);
+  document.getElementById('btn-check-p3').addEventListener('click', checkPracticeStep3);
+  document.getElementById('btn-show-answer').addEventListener('click', revealPracticeSolution);
+  document.getElementById('btn-practice-reset').addEventListener('click', () => loadPractice(state.pIndex));
+  document.getElementById('btn-practice-next').addEventListener('click', () => loadPractice(state.pIndex + 1));
+
+  setStep(1, false);
+})();
+</script>
+</body>
+</html>
