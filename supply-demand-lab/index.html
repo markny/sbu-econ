@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Supply &amp; Demand Interactive Lab | SBU Econ</title>
+<meta name="description" content="Real-time interactive Supply and Demand sandbox, one-event practice, and simultaneous two-event shift trainer for St. Bonaventure University economics courses." />
+<link rel="canonical" href="https://sbu-econ.org/supply-demand-lab/" />
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-alt: #f2f4f7;
+    --ink: #26333f;
+    --muted: #5c6b7a;
+    --rule: #d9e0e7;
+    --blue: #006fb9;
+    --blue-soft: rgba(0, 111, 185, 0.10);
+    --rust: #c6532d;
+    --rust-soft: rgba(198, 83, 45, 0.11);
+    --green: #257a5b;
+    --green-soft: rgba(37, 122, 91, 0.11);
+    --plum: #8b4a67;
+    --plum-soft: rgba(139, 74, 103, 0.11);
+    --gold: #c98a1a;
+    --gold-soft: rgba(201, 138, 26, 0.12);
+    --danger: #b53a3a;
+    --danger-soft: rgba(181, 58, 58, 0.10);
+    --font-serif: "Libertinus Serif", "Georgia", "Times New Roman", serif;
+    --font-sans: "Libertinus Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(38, 51, 63, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 18px 20px 44px;
+  }
+
+  /* Breadcrumb nav */
+  .site-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 0.83rem;
+    margin-bottom: 12px;
+  }
+  .site-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .site-nav-bar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .site-nav-bar a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--rule);
+    margin-bottom: 18px;
+  }
+  .brand-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .course-note {
+    margin: 8px 0 0;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--blue-soft);
+    border: 1px solid rgba(0, 111, 185, 0.25);
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .mode-tab:hover { color: var(--ink); }
+  .mode-tab.active {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(38, 51, 63, 0.18);
+  }
+
+  /* Workspace Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.92fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Graph container */
+  .graph-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .graph-market-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pill-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .pill-tag.green { background: var(--green-soft); color: var(--green); }
+  .pill-tag.rust  { background: var(--rust-soft);  color: var(--rust); }
+
+  .graph-wrap {
+    position: relative;
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+  }
+  .graph-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .drag-pill {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: rgba(38, 51, 63, 0.88);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  /* Quick shift strip below SVG */
+  .quick-shift-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+  }
+  .shift-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .shift-group.d-grp { color: var(--blue); }
+  .shift-group.s-grp { color: var(--rust); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 10px;
+    font-size: 0.81rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch.muted { height: 2px; background: #9aa5b1; }
+
+  /* Metrics strip */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 13px;
+  }
+  @media (max-width: 640px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .metric-box {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: var(--surface-alt);
+  }
+  .metric-box.d { border-left: 4px solid var(--blue); background: var(--blue-soft); }
+  .metric-box.s { border-left: 4px solid var(--rust); background: var(--rust-soft); }
+  .metric-box.eq { border-left: 4px solid var(--green); background: var(--green-soft); }
+  .metric-label {
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .metric-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface-alt); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.sm { font-size: 0.76rem; padding: 4px 8px; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: #1a242d; }
+  .btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.blue:hover:not(:disabled) { background: #005b98; }
+  .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.green:hover:not(:disabled) { background: #1d644a; }
+
+  /* Controls & Sliders */
+  .section-title {
+    margin: 0 0 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .slider-row { margin-bottom: 11px; }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    margin-bottom: 3px;
+  }
+  .slider-head label { font-weight: 600; color: var(--ink); }
+  .slider-val { font-family: var(--font-mono); font-weight: 700; color: var(--blue); }
+  .slider-val.rust { color: var(--rust); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  input[type="range"].rust-slider { accent-color: var(--rust); }
+  input[type="range"].green-slider { accent-color: var(--green); }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    margin-bottom: 9px;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .toggle-row input { transform: scale(1.15); cursor: pointer; accent-color: var(--green); }
+  .toggle-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 400; }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .demo-btn {
+    text-align: left;
+    padding: 8px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.14s ease;
+  }
+  .demo-btn:hover { border-color: var(--blue); background: #fff; }
+  .demo-btn strong { display: block; font-size: 0.82rem; color: var(--ink); }
+  .demo-btn span { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 1px; }
+
+  /* Narrative & Prompt boxes */
+  .narrative-card { border-left: 4px solid var(--blue); }
+  .narrative-card h2 {
+    margin: 0 0 7px;
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    line-height: 1.28;
+  }
+  .narrative-body p { margin: 0 0 8px; font-size: 0.92rem; }
+  .narrative-body p:last-child { margin-bottom: 0; }
+
+  .callout-box {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+    font-size: 0.85rem;
+  }
+  .callout-box.gold { background: var(--gold-soft); border-color: rgba(201, 138, 26, 0.35); }
+  .callout-box.green { background: var(--green-soft); border-color: rgba(37, 122, 91, 0.35); }
+
+  /* Practice Event Cards */
+  .event-card {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--ink);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fcfdfe;
+    margin-bottom: 10px;
+  }
+  .event-card.d { border-left-color: var(--blue); }
+  .event-card.s { border-left-color: var(--rust); }
+  .event-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 0 0 3px;
+  }
+  .event-text {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Practice step box */
+  .p-block {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .p-block-title {
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--ink);
+    margin: 0 0 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .shift-status-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .quiz-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .quiz-field select {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.48;
+  }
+  .feedback.ok   { background: var(--green-soft); border: 1px solid rgba(37,122,91,0.35); color: #19553f; }
+  .feedback.err  { background: var(--danger-soft); border: 1px solid rgba(181,58,58,0.35); color: #842525; }
+  .feedback.info { background: var(--gold-soft); border: 1px solid rgba(201,138,26,0.35); color: #754f0b; }
+
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Magnitude proof box (Two-Event after check) */
+  .mag-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: var(--plum-soft);
+    border: 1px solid rgba(139, 74, 103, 0.32);
+  }
+  .mag-box h4 {
+    margin: 0 0 4px;
+    font-size: 0.86rem;
+    color: var(--plum);
+  }
+  .mag-box p {
+    margin: 0 0 8px;
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  /* Study Shifters drawer */
+  .study-drawer {
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .study-drawer h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+  .study-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 780px) {
+    .study-cols { grid-template-columns: 1fr; }
+  }
+  .study-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+  .study-box h4 {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .study-box.d h4 { color: var(--blue); }
+  .study-box.s h4 { color: var(--rust); }
+  .study-box.m h4 { color: var(--green); }
+  .study-box ul { margin: 0; padding-left: 17px; }
+  .study-box li { margin-bottom: 3px; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="site-nav-bar" aria-label="Course navigation">
+    <div class="site-nav-links">
+      <a id="courseBackLink" href="../micro/">← Back to Microeconomics</a>
+      <a href="../#other-tools">SBU Econ · All tools</a>
+    </div>
+    <button id="btn-toggle-study" class="btn sm" type="button">Shifters Reference ↓</button>
+  </nav>
+
+  <header class="topbar">
+    <div>
+      <div class="brand-kicker" id="brand-kicker">St. Bonaventure University · Principles &amp; Intermediate Micro</div>
+      <h1>Supply &amp; Demand Interactive Lab</h1>
+      <p class="subtitle">Drag curves in real time to see shortages, surpluses, elasticity effects, and why simultaneous shifts create ambiguity.</p>
+      <p id="courseNote" class="course-note hidden"></p>
+    </div>
+    <div class="mode-tabs" role="tablist" aria-label="Lab Mode">
+      <button id="tab-sandbox" class="mode-tab active" role="tab" aria-selected="true">1. Real-Time Sandbox</button>
+      <button id="tab-one" class="mode-tab" role="tab" aria-selected="false">2. One-Event Practice</button>
+      <button id="tab-two" class="mode-tab" role="tab" aria-selected="false">3. Two-Event Practice</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT COLUMN: LIVE DRAGGABLE GRAPH + METRICS -->
+    <section class="card">
+      <div class="graph-top-bar">
+        <div class="graph-market-badge">
+          <span class="pill-tag" id="graph-mode-tag">Live Sandbox</span>
+          <span id="graph-market-title">Competitive Market</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="btn-reset-graph" class="btn sm" type="button">Reset Curves to E₁</button>
+        </div>
+      </div>
+
+      <div class="graph-wrap" id="graph-wrap">
+        <div class="drag-pill" id="drag-pill">Drag D (blue) or S (red) directly on the graph</div>
+        <svg id="chart" viewBox="0 0 660 470" role="img" aria-label="Interactive Supply and Demand diagram with draggable curves"></svg>
+      </div>
+
+      <!-- Accessible tap/click shift buttons synced to live drag -->
+      <div class="quick-shift-bar">
+        <div class="shift-group d-grp">
+          <span>Demand (D):</span>
+          <button id="btn-d-left" class="btn sm" type="button">← Left (↓)</button>
+          <button id="btn-d-zero" class="btn sm" type="button">Center</button>
+          <button id="btn-d-right" class="btn sm" type="button">Right (↑) →</button>
+        </div>
+        <div class="shift-group s-grp">
+          <span>Supply (S):</span>
+          <button id="btn-s-left" class="btn sm" type="button">← Left (↓)</button>
+          <button id="btn-s-zero" class="btn sm" type="button">Center</button>
+          <button id="btn-s-right" class="btn sm" type="button">Right (↑) →</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span> Demand (D)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--rust)"></span> Supply (S)</span>
+        <span class="legend-item"><span class="swatch muted"></span> Original Curve (D₁ / S₁)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--green)"></span> New Equilibrium (E₂)</span>
+      </div>
+
+      <!-- Live Numeric & Direction Readout -->
+      <div class="metrics-grid">
+        <div class="metric-box d">
+          <div class="metric-label">Demand Shift</div>
+          <div class="metric-val" id="m-dshift">None</div>
+          <div class="metric-sub" id="m-dshift-sub">ΔD = 0</div>
+        </div>
+        <div class="metric-box s">
+          <div class="metric-label">Supply Shift</div>
+          <div class="metric-val" id="m-sshift">None</div>
+          <div class="metric-sub" id="m-sshift-sub">ΔS = 0</div>
+        </div>
+        <div class="metric-box eq">
+          <div class="metric-label">Equilibrium Price</div>
+          <div class="metric-val" id="m-price">$50.00</div>
+          <div class="metric-sub" id="m-price-sub">Unchanged from P₁</div>
+        </div>
+        <div class="metric-box eq">
+          <div class="metric-label">Equilibrium Qty</div>
+          <div class="metric-val" id="m-qty">50.0</div>
+          <div class="metric-sub" id="m-qty-sub">Unchanged from Q₁</div>
+        </div>
+      </div>
+
+      <!-- Two-Event Magnitude Proof Slider (unlocked after checking a Two-Event problem) -->
+      <div id="mag-box" class="mag-box hidden">
+        <h4>Prove Why One Variable Is Ambiguous — Compare Shift Sizes</h4>
+        <p id="mag-desc">Drag the slider below to make the Demand shift larger or the Supply shift larger. Watch the certain variable stay on one side of E₁ while the ambiguous variable flips sign!</p>
+        <div class="slider-head">
+          <label for="sl-mag">Bigger Supply Shift ← → Bigger Demand Shift</label>
+          <span class="slider-val" id="val-mag" style="color:var(--plum);">Equal shifts</span>
+        </div>
+        <input id="sl-mag" type="range" min="-16" max="16" step="1" value="0" style="accent-color:var(--plum);" />
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: SANDBOX CONTROLS  OR  PRACTICE WORKFLOW -->
+    <aside class="stack">
+
+      <!-- MODE 1: SANDBOX PANEL -->
+      <div id="panel-sandbox" class="stack">
+        <div class="card narrative-card">
+          <h2 id="sb-title">Market in Equilibrium (E₁)</h2>
+          <div class="narrative-body" id="sb-body">
+            <p>Drag either curve directly on the graph—or use the sliders below—to shift Demand and Supply in real time.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Real-Time Curve Controls</div>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sl-d">Demand Shift (ΔD)</label>
+              <span class="slider-val" id="val-d">0</span>
+            </div>
+            <input id="sl-d" type="range" min="-30" max="30" step="1" value="0" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sl-s">Supply Shift (ΔS)</label>
+              <span class="slider-val rust" id="val-s">0</span>
+            </div>
+            <input id="sl-s" class="rust-slider" type="range" min="-30" max="30" step="1" value="0" />
+          </div>
+
+          <div class="section-title" style="margin-top:14px;">Teaching Lenses</div>
+          <label class="toggle-row">
+            <span>
+              <strong>Show Shortage / Surplus at Old Price P₁</strong>
+              <span class="toggle-sub">See why buyers or sellers bid price up/down to E₂</span>
+            </span>
+            <input id="chk-diseq" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>
+              <strong>Adjust Steepness (Elasticity Review)</strong>
+              <span class="toggle-sub">Great for Intermediate Micro: steeper = more inelastic</span>
+            </span>
+            <input id="chk-slope" type="checkbox" />
+          </label>
+
+          <div id="slope-controls" class="hidden" style="padding:10px; background:var(--surface-alt); border-radius:8px; border:1px solid var(--rule); margin-bottom:10px;">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sl-md">Demand Steepness</label>
+                <span class="slider-val" id="val-md">Unit (1.0)</span>
+              </div>
+              <input id="sl-md" type="range" min="0.40" max="2.20" step="0.05" value="1.00" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sl-ms">Supply Steepness</label>
+                <span class="slider-val rust" id="val-ms">Unit (1.0)</span>
+              </div>
+              <input id="sl-ms" class="rust-slider" type="range" min="0.40" max="2.20" step="0.05" value="1.00" />
+            </div>
+            <button id="btn-reset-slopes" class="btn sm" type="button" style="margin-top:4px;">Reset Slopes to 1.0</button>
+          </div>
+
+          <div class="section-title" style="margin-top:14px;">Instant "Why Ambiguous?" Demos</div>
+          <div class="demo-grid">
+            <button class="demo-btn" data-demo="ds_big_d">
+              <strong>D ↑ + S ↑ (Big D)</strong>
+              <span>Q ↑ clearly · P rises</span>
+            </button>
+            <button class="demo-btn" data-demo="ds_big_s">
+              <strong>D ↑ + S ↑ (Big S)</strong>
+              <span>Q ↑ clearly · P falls!</span>
+            </button>
+            <button class="demo-btn" data-demo="d_up_s_down_big_d">
+              <strong>D ↑ + S ↓ (Big D)</strong>
+              <span>P ↑ clearly · Q rises</span>
+            </button>
+            <button class="demo-btn" data-demo="d_up_s_down_big_s">
+              <strong>D ↑ + S ↓ (Big S)</strong>
+              <span>P ↑ clearly · Q falls!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 2 & 3: PRACTICE PANEL (ONE-EVENT OR TWO-EVENT) -->
+      <div id="panel-practice" class="stack hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="section-title" style="margin:0;" id="p-kicker">One-Event Practice</span>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-similar" class="btn sm hidden" type="button">Similar Problem</button>
+              <button id="btn-new-prob" class="btn sm primary" type="button">New Problem →</button>
+            </div>
+          </div>
+
+          <!-- Optional own-price movement trap toggle (One-Event mode only) -->
+          <label id="trap-toggle-wrap" class="toggle-row" style="margin-bottom:11px;">
+            <span>
+              <strong>Include Own-Price Traps (Movement vs. Shift)</strong>
+              <span class="toggle-sub">Mix in prompts where the good’s own price changes (no curve shift!)</span>
+            </span>
+            <input id="chk-traps" type="checkbox" />
+          </label>
+
+          <!-- Prompt cards -->
+          <div id="p-events-box"></div>
+
+          <!-- Step 1: Shift directly on graph -->
+          <div class="p-block">
+            <div class="p-block-title">
+              <span id="p-step1-label">Step 1: Shift the curve on the graph</span>
+              <span class="shift-status-pill" id="p-shift-status">D: none · S: none</span>
+            </div>
+            <p style="margin:0; font-size:0.82rem; color:var(--muted);" id="p-step1-help">
+              Grab and drag Demand (blue) or Supply (red) left or right on the graph—or use the quick buttons under the graph.
+            </p>
+          </div>
+
+          <!-- Step 2: Predict P & Q -->
+          <div class="p-block">
+            <div class="p-block-title">
+              <span id="p-step2-label">Step 2: Predict Equilibrium Price &amp; Quantity</span>
+            </div>
+            <div class="quiz-grid">
+              <div class="quiz-field">
+                <label for="p-pred-p">Equilibrium Price (P)</label>
+                <select id="p-pred-p">
+                  <option value="">Select...</option>
+                  <option value="increase">Increase (P ↑)</option>
+                  <option value="decrease">Decrease (P ↓)</option>
+                  <option value="ambiguous">Ambiguous (?)</option>
+                  <option value="movement">Movement along curve (no shift)</option>
+                </select>
+              </div>
+              <div class="quiz-field">
+                <label for="p-pred-q">Equilibrium Quantity (Q)</label>
+                <select id="p-pred-q">
+                  <option value="">Select...</option>
+                  <option value="increase">Increase (Q ↑)</option>
+                  <option value="decrease">Decrease (Q ↓)</option>
+                  <option value="ambiguous">Ambiguous (?)</option>
+                  <option value="movement">Movement along curve (no shift)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button id="btn-check-work" class="btn green" type="button" style="flex:1;">Check My Work</button>
+              <button id="btn-reveal" class="btn" type="button">Show Answer</button>
+            </div>
+            <div id="p-feedback" class="feedback hidden"></div>
+          </div>
+
+          <!-- Post-check shortage/surplus toggle -->
+          <label id="p-diseq-wrap" class="toggle-row hidden" style="margin-top:8px; margin-bottom:0;">
+            <span>
+              <strong>Show Shortage / Surplus at Old Price P₁</strong>
+              <span class="toggle-sub">Visualize how the market adjusts from E₁ to E₂</span>
+            </span>
+            <input id="chk-p-diseq" type="checkbox" />
+          </label>
+
+          <div class="score-bar">
+            <span id="p-score">Correct: 0 / 0 · Streak: 0</span>
+            <button id="btn-hint" class="btn sm" type="button">Need a Hint?</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Study Shifters Cheat Sheet (always toggleable) -->
+  <section id="study-drawer" class="study-drawer">
+    <h3>Quick Reference: Shift vs. Movement Along a Curve</h3>
+    <p style="margin:0; font-size:0.86rem; color:var(--muted);">
+      A change in the good’s <strong>own price</strong> causes a <em>movement along</em> the existing curve. A change in any <strong>non-price determinant</strong> shifts the entire curve left (decrease) or right (increase).
+    </p>
+    <div class="study-cols">
+      <div class="study-box d">
+        <h4>Demand Shifters (Buyers)</h4>
+        <ul>
+          <li>Price of substitutes (↑ → D right)</li>
+          <li>Price of complements (↑ → D left)</li>
+          <li>Income: normal good (↑ → D right)</li>
+          <li>Income: inferior good (↑ → D left)</li>
+          <li>Tastes &amp; preferences</li>
+          <li>Expected future price / income</li>
+          <li>Number of buyers</li>
+        </ul>
+      </div>
+      <div class="study-box s">
+        <h4>Supply Shifters (Sellers)</h4>
+        <ul>
+          <li>Input / raw material prices (↑ → S left)</li>
+          <li>Technology &amp; productivity (↑ → S right)</li>
+          <li>Expected future prices (↑ → hold back → S left)</li>
+          <li>Number of sellers (↑ → S right)</li>
+          <li>Weather &amp; production shocks</li>
+          <li>Taxes / regulations (↑ cost → S left) or subsidies (S right)</li>
+        </ul>
+      </div>
+      <div class="study-box m">
+        <h4>Two-Event Ambiguity Rule</h4>
+        <ul>
+          <li><strong>D ↑ &amp; S ↑:</strong> Q definitely ↑ · P is <strong>ambiguous</strong></li>
+          <li><strong>D ↓ &amp; S ↓:</strong> Q definitely ↓ · P is <strong>ambiguous</strong></li>
+          <li><strong>D ↑ &amp; S ↓:</strong> P definitely ↑ · Q is <strong>ambiguous</strong></li>
+          <li><strong>D ↓ &amp; S ↑:</strong> P definitely ↓ · Q is <strong>ambiguous</strong></li>
+          <li><em>Tip:</em> Always analyze each curve separately, then combine!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * 1. COURSE CONTEXT (Preserves ?course=sports-econ compatibility)
+   * ========================================================================= */
+  (function applyCourseContext() {
+    const course = new URLSearchParams(window.location.search).get('course');
+    if (course === 'sports-econ') {
+      const link = document.getElementById('courseBackLink');
+      link.href = '../sports-econ/';
+      link.textContent = '← Back to Sports Economics';
+      document.getElementById('brand-kicker').textContent = 'St. Bonaventure University · Sports Economics · Chapter 2';
+      const note = document.getElementById('courseNote');
+      note.textContent = 'Sports Economics · Chapter 2 practice. Drag curves to see how non-price shifters move equilibrium price and quantity. Start in the Sandbox or One-Event Practice, then try Two-Event Practice.';
+      note.classList.remove('hidden');
+    }
+  })();
+
+  /* =========================================================================
+   * 2. VETTED SCENARIO BANK (Preserved from Mark's scenarios.js + Own-Price Traps)
+   * ========================================================================= */
+  const MARKETS = [
+    'coffee beans', 'apartments', 'movie tickets', 'wheat', 'bicycles',
+    'orange juice', 'college sweatshirts', 'ice cream', 'textbooks', 'laptops', 'rice'
+  ];
+  const GOODS = MARKETS.filter(m => !['apartments', 'movie tickets'].includes(m));
+  const STORABLE_GOODS = GOODS.filter(m => !['orange juice', 'ice cream'].includes(m));
+  const CROPS = ['coffee beans', 'wheat', 'rice'];
+
+  function eligibleMarkets(ev) {
+    if (ev.category === 'weather or production shocks') return CROPS;
+    if (ev.category === 'expectations of future prices') return STORABLE_GOODS;
+    if (ev.category === 'income for an inferior good') return ['rice'];
+    return ev.affectedCurve === 'supply' ? GOODS : MARKETS;
+  }
+
+  const sample = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const marketFor = (...evs) => sample(MARKETS.filter(m => evs.every(e => eligibleMarkets(e).includes(m))));
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  const DEMAND_EVENTS = [
+    { id: 'd-sub-up', category: 'price of substitutes', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'When a substitute becomes more expensive, some consumers switch toward this good, so demand shifts right.',
+      prompts: ['The price of a substitute for {market} rises.', 'A competing product becomes more expensive than {market}.', 'A close substitute for {market} now costs more.'] },
+    { id: 'd-sub-dn', category: 'price of substitutes', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'When a substitute becomes cheaper, some buyers switch away from this good, so demand shifts left.',
+      prompts: ['The price of a substitute for {market} falls.', 'A competing product becomes cheaper than {market}.', 'A close substitute for {market} now costs less.'] },
+    { id: 'd-comp-dn', category: 'price of complements', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'A cheaper complement makes it more attractive to buy this good too, so demand shifts right.',
+      prompts: ['The price of a complement to {market} falls.', 'A product commonly used with {market} becomes cheaper.', 'The complement that goes with {market} now costs less.'] },
+    { id: 'd-comp-up', category: 'price of complements', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'A more expensive complement makes this good less attractive to buy, so demand shifts left.',
+      prompts: ['The price of a complement to {market} rises.', 'A product commonly used with {market} becomes more expensive.', 'The complement that goes with {market} now costs more.'] },
+    { id: 'd-norm-up', category: 'income for a normal good', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'For a normal good, higher income increases consumers’ willingness and ability to buy it, shifting demand right.',
+      prompts: ['Consumer income rises, and {market} is a normal good.', 'Households earn more income, and {market} is a normal good.', 'Buyers have higher incomes and treat {market} as a normal good.'] },
+    { id: 'd-norm-dn', category: 'income for a normal good', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'For a normal good, lower income reduces consumers’ willingness and ability to buy it, shifting demand left.',
+      prompts: ['Consumer income falls, and {market} is a normal good.', 'Households earn less income, and {market} is a normal good.', 'Buyers have lower incomes and treat {market} as a normal good.'] },
+    { id: 'd-inf-up', category: 'income for an inferior good', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'For an inferior good, higher income causes some buyers to switch toward preferred alternatives, so demand shifts left. (Inferior describes the income response, not product quality.)',
+      prompts: ['Consumer income rises, and {market} is an inferior good.', 'Households earn more income, and {market} is an inferior good.'] },
+    { id: 'd-inf-dn', category: 'income for an inferior good', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'For an inferior good, lower income leads some consumers to buy more of it, so demand shifts right.',
+      prompts: ['Consumer income falls, and {market} is an inferior good.', 'Households earn less income, and {market} is an inferior good.'] },
+    { id: 'd-taste-up', category: 'tastes and preferences', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'When a good becomes more popular or desirable, buyers want more at every price, shifting demand right.',
+      prompts: ['{Market} becomes more popular with consumers.', 'Tastes shift strongly in favor of {market}.', 'Consumers begin to prefer {market} more strongly.'] },
+    { id: 'd-taste-dn', category: 'tastes and preferences', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'When a good becomes less popular or desirable, buyers want less at every price, shifting demand left.',
+      prompts: ['{Market} becomes less popular with consumers.', 'Tastes shift away from {market}.', 'Consumers begin to prefer {market} less strongly.'] },
+    { id: 'd-exp-p-up', category: 'expectations of future prices', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'If buyers expect a higher future price, some buy now instead, so current demand shifts right.',
+      prompts: ['Consumers expect the price of {market} to rise next month.', 'Buyers anticipate a future increase in the price of {market}.'] },
+    { id: 'd-exp-p-dn', category: 'expectations of future prices', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'If buyers expect a lower future price, some wait to buy later, so current demand shifts left.',
+      prompts: ['Consumers expect the price of {market} to fall next month.', 'Buyers anticipate a future decrease in the price of {market}.'] },
+    { id: 'd-exp-i-up', category: 'expectations of future income', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'When households expect higher future income, they spend more today, shifting current demand right.',
+      prompts: ['Households expect higher future income and increase current purchases of {market}.', 'Consumers expect stronger future income and demand more {market} today.'] },
+    { id: 'd-exp-i-dn', category: 'expectations of future income', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'When households expect lower future income, they cut back spending today, shifting current demand left.',
+      prompts: ['Households expect lower future income and cut back current purchases of {market}.', 'Consumers expect weaker future income and demand less {market} today.'] },
+    { id: 'd-buyers-up', category: 'number of buyers', affectedCurve: 'demand', shiftDirection: 'right', priceEffect: 'increase', quantityEffect: 'increase',
+      explanation: 'More buyers entering the market increases total quantity demanded at every price, shifting demand right.',
+      prompts: ['More consumers enter the market for {market}.', 'The number of buyers in the market for {market} grows significantly.'] },
+    { id: 'd-buyers-dn', category: 'number of buyers', affectedCurve: 'demand', shiftDirection: 'left', priceEffect: 'decrease', quantityEffect: 'decrease',
+      explanation: 'Fewer buyers remaining in the market reduces total quantity demanded at every price, shifting demand left.',
+      prompts: ['Fewer consumers remain in the market for {market}.', 'The number of buyers in the market for {market} shrinks.'] }
+  ];
+
+  const SUPPLY_EVENTS = [
+    { id: 's-inp-up', category: 'input prices', affectedCurve: 'supply', shiftDirection: 'left', priceEffect: 'increase', quantityEffect: 'decrease',
+      explanation: 'Higher input prices raise production costs, so sellers supply less at every price (supply shifts left).',
+      prompts: ['Input prices rise for firms producing {market}.', 'The cost of raw materials used to make {market} increases.', 'Firms making {market} face higher input costs.'] },
+    { id: 's-inp-dn', category: 'input prices', affectedCurve: 'supply', shiftDirection: 'right', priceEffect: 'decrease', quantityEffect: 'increase',
+      explanation: 'Lower input prices cut production costs, so sellers supply more at every price (supply shifts right).',
+      prompts: ['Input prices fall for firms producing {market}.', 'The cost of raw materials used to make {market} decreases.', 'Firms making {market} face lower input costs.'] },
+    { id: 's-tech-up', category: 'technology', affectedCurve: 'supply', shiftDirection: 'right', priceEffect: 'decrease', quantityEffect: 'increase',
+      explanation: 'Better technology lowers unit production costs, shifting supply right.',
+      prompts: ['Firms discover a more efficient technology to produce {market}.', 'New technology lowers the cost of making {market}.'] },
+    { id: 's-tech-dn', category: 'technology', affectedCurve: 'supply', shiftDirection: 'left', priceEffect: 'increase', quantityEffect: 'decrease',
+      explanation: 'A production setback makes manufacturing less efficient and raises costs, shifting supply left.',
+      prompts: ['Firms lose an efficient production method for {market}.', 'A production setback makes {market} harder and costlier to produce.'] },
+    { id: 's-exp-p-up', category: 'expectations of future prices', affectedCurve: 'supply', shiftDirection: 'left', priceEffect: 'increase', quantityEffect: 'decrease',
+      explanation: 'If sellers expect higher future prices, they hold inventory back today to sell later, shifting current supply left.',
+      prompts: ['Firms expect the future price of {market} to rise and hold back some inventory to sell later.', 'Producers store more {market} today because they expect higher prices next month.'] },
+    { id: 's-exp-p-dn', category: 'expectations of future prices', affectedCurve: 'supply', shiftDirection: 'right', priceEffect: 'decrease', quantityEffect: 'increase',
+      explanation: 'If sellers expect lower future prices, they release more inventory today, shifting current supply right.',
+      prompts: ['Firms expect the future price of {market} to fall and release more inventory for sale today.', 'Producers sell more stored {market} now because they expect lower prices next month.'] },
+    { id: 's-sellers-up', category: 'number of sellers', affectedCurve: 'supply', shiftDirection: 'right', priceEffect: 'decrease', quantityEffect: 'increase',
+      explanation: 'When new firms enter the market, total market supply increases (shifts right).',
+      prompts: ['More firms enter the market for {market}.', 'New producers begin manufacturing and selling {market}.'] },
+    { id: 's-sellers-dn', category: 'number of sellers', affectedCurve: 'supply', shiftDirection: 'left', priceEffect: 'increase', quantityEffect: 'decrease',
+      explanation: 'When firms exit the market, total market supply decreases (shifts left).',
+      prompts: ['Several producers exit the market for {market}.', 'The number of sellers in the market for {market} decreases.'] },
+    { id: 's-wx-up', category: 'weather or production shocks', affectedCurve: 'supply', shiftDirection: 'right', priceEffect: 'decrease', quantityEffect: 'increase',
+      explanation: 'Favorable growing conditions boost yields and shift supply right.',
+      prompts: ['Excellent weather produces a bumper harvest of {market}.', 'Favorable weather makes {market} easier and cheaper to produce.'] },
+    { id: 's-wx-dn', category: 'weather or production shocks', affectedCurve: 'supply', shiftDirection: 'left', priceEffect: 'increase', quantityEffect: 'decrease',
+      explanation: 'Bad weather disrupts harvests and raises costs, shifting supply left.',
+      prompts: ['A severe drought disrupts production of {market}.', 'Bad weather damages crops and reduces output of {market}.'] },
+    { id: 's-pol-up', category: 'government policy and production costs', affectedCurve: 'supply', shiftDirection: 'left', priceEffect: 'increase', quantityEffect: 'decrease',
+      explanation: 'A new tax or costly regulation raises sellers’ production costs, shifting supply left.',
+      prompts: ['A new per-unit tax raises sellers’ cost of producing {market}.', 'A costly new regulation increases firms’ cost of supplying {market}.'] },
+    { id: 's-pol-dn', category: 'government policy and production costs', affectedCurve: 'supply', shiftDirection: 'right', priceEffect: 'decrease', quantityEffect: 'increase',
+      explanation: 'A production subsidy lowers sellers’ costs, shifting supply right.',
+      prompts: ['A government subsidy lowers the cost of producing {market}.', 'A production tax credit reduces firms’ cost of supplying {market}.'] }
+  ];
+
+  const OWN_PRICE_TRAPS = [
+    { id: 'trap-price-up', category: 'own price change (movement, not a shift)', affectedCurve: 'none', shiftDirection: 'none', priceEffect: 'movement', quantityEffect: 'movement',
+      explanation: 'Trap spotted! A change in the market price of {market} itself does NOT shift Demand or Supply—it causes a movement along the existing curves (quantity demanded falls, quantity supplied rises).',
+      prompts: ['The market price of {market} rises by 15%. (Does either curve shift?)', 'Sellers raise the posted price of {market} on store shelves. (Does either curve shift?)'] },
+    { id: 'trap-price-dn', category: 'own price change (movement, not a shift)', affectedCurve: 'none', shiftDirection: 'none', priceEffect: 'movement', quantityEffect: 'movement',
+      explanation: 'Trap spotted! A change in the price of {market} itself causes a movement along the existing curves—not a shift of Demand or Supply.',
+      prompts: ['The market price of {market} falls by 20%. (Does either curve shift?)', 'Retailers mark down the price of {market}. (Does either curve shift?)'] }
+  ];
+
+  function instantiate(base, market) {
+    const raw = sample(base.prompts);
+    const prompt = raw.replaceAll('{market}', market).replaceAll('{Market}', cap(market));
+    return { ...base, market, prompt, explanation: base.explanation.replaceAll('{market}', market) };
+  }
+
+  function makeOneProblem(includeTraps, likeProblem = null) {
+    if (includeTraps && !likeProblem && Math.random() < 0.22) {
+      const base = sample(OWN_PRICE_TRAPS);
+      const market = sample(MARKETS);
+      return { mode: 'one', market, event: instantiate(base, market) };
+    }
+    let base;
+    if (likeProblem && likeProblem.event.affectedCurve !== 'none') {
+      const pool = likeProblem.event.affectedCurve === 'demand' ? DEMAND_EVENTS : SUPPLY_EVENTS;
+      const sameCat = pool.filter(e => e.category === likeProblem.event.category);
+      base = sample(sameCat.length ? sameCat : pool);
+    } else {
+      base = Math.random() < 0.5 ? sample(DEMAND_EVENTS) : sample(SUPPLY_EVENTS);
+    }
+    const market = marketFor(base);
+    return { mode: 'one', market, event: instantiate(base, market) };
+  }
+
+  function makeTwoProblem(likeProblem = null) {
+    const dBase = likeProblem
+      ? sample(DEMAND_EVENTS.filter(e => e.category === likeProblem.demandEvent.category))
+      : sample(DEMAND_EVENTS);
+    const sBase = likeProblem
+      ? sample(SUPPLY_EVENTS.filter(e => e.category === likeProblem.supplyEvent.category))
+      : sample(SUPPLY_EVENTS);
+    const market = marketFor(dBase, sBase);
+    return {
+      mode: 'two',
+      market,
+      demandEvent: instantiate(dBase, market),
+      supplyEvent: instantiate(sBase, market)
+    };
+  }
+
+  function combinedRule(dDir, sDir) {
+    if (dDir === 'right' && sDir === 'right') {
+      return { price: 'ambiguous', quantity: 'increase', certain: 'quantity', ambig: 'price',
+        rule: 'Demand right and Supply right both push Quantity up, so Q definitely increases. Price is ambiguous because D ↑ pushes P up while S ↑ pushes P down.' };
+    }
+    if (dDir === 'left' && sDir === 'left') {
+      return { price: 'ambiguous', quantity: 'decrease', certain: 'quantity', ambig: 'price',
+        rule: 'Demand left and Supply left both push Quantity down, so Q definitely decreases. Price is ambiguous because D ↓ pushes P down while S ↓ pushes P up.' };
+    }
+    if (dDir === 'right' && sDir === 'left') {
+      return { price: 'increase', quantity: 'ambiguous', certain: 'price', ambig: 'quantity',
+        rule: 'Demand right and Supply left both push Price up, so P definitely increases. Quantity is ambiguous because D ↑ pushes Q up while S ↓ pushes Q down.' };
+    }
+    return { price: 'decrease', quantity: 'ambiguous', certain: 'price', ambig: 'quantity',
+      rule: 'Demand left and Supply right both push Price down, so P definitely decreases. Quantity is ambiguous because D ↓ pushes Q down while S ↑ pushes Q up.' };
+  }
+
+  /* =========================================================================
+   * 3. EXACT LINEAR MARKET MODEL
+   *    Demand: P = 50 - mD * (Q - (50 + dD))
+   *    Supply: P = 50 + mS * (Q - (50 + dS))
+   * ========================================================================= */
+  function solveMarket(dD, dS, mD, mS) {
+    const Q = 50 + (mD * dD + mS * dS) / (mD + mS);
+    const P = 50 + (mD * mS * (dD - dS)) / (mD + mS);
+    const QdAtP1 = 50 + dD; // since P1 = 50
+    const QsAtP1 = 50 + dS;
+    return { Q, P, QdAtP1, QsAtP1, gapAtP1: QdAtP1 - QsAtP1 };
+  }
+
+  /* =========================================================================
+   * 4. APPLICATION STATE
+   * ========================================================================= */
+  const state = {
+    mode: 'sandbox', // 'sandbox' | 'one' | 'two'
+    dD: 0,
+    dS: 0,
+    mD: 1.0,
+    mS: 1.0,
+    showDiseq: false,
+    showSlopePanel: false,
+    dragging: null, // 'D' | 'S' | null
+
+    // Practice state
+    includeTraps: false,
+    problem: null,
+    checked: false,
+    showPDiseq: false,
+    correctCount: 0,
+    totalCount: 0,
+    streak: 0,
+  };
+
+  /* =========================================================================
+   * 5. SVG RENDERER + DIRECT DRAG ENGINE
+   * ========================================================================= */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const VIEW = {
+    w: 660, h: 470,
+    padL: 62, padR: 28, padT: 32, padB: 58,
+    qMin: 0, qMax: 100,
+    pMin: 0, pMax: 100
+  };
+
+  const toSX = (Q) => VIEW.padL + (Q / 100) * (VIEW.w - VIEW.padL - VIEW.padR);
+  const toSY = (P) => (VIEW.h - VIEW.padB) - (P / 100) * (VIEW.h - VIEW.padT - VIEW.padB);
+  const fromSX = (sx) => ((sx - VIEW.padL) / (VIEW.w - VIEW.padL - VIEW.padR)) * 100;
+  const fromSY = (sy) => (((VIEW.h - VIEW.padB) - sy) / (VIEW.h - VIEW.padT - VIEW.padB)) * 100;
+
+  function el(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function addText(txt, attrs, parent) {
+    const n = el('text', attrs, parent);
+    n.textContent = txt;
+    return n;
+  }
+
+  // Clip P = m*Q + c inside [2, 98] x [2, 98]
+  function clipLine(m, c) {
+    const pts = [];
+    const lo = 2, hi = 98;
+    const add = (Q, P) => {
+      if (Q >= lo - 1e-6 && Q <= hi + 1e-6 && P >= lo - 1e-6 && P <= hi + 1e-6) {
+        if (!pts.some(p => Math.hypot(p[0] - Q, p[1] - P) < 1e-3)) pts.push([Q, P]);
+      }
+    };
+    add(lo, m * lo + c);
+    add(hi, m * hi + c);
+    add((lo - c) / m, lo);
+    add((hi - c) / m, hi);
+    if (pts.length < 2) return null;
+    pts.sort((a, b) => a[0] - b[0]);
+    return { Q0: pts[0][0], P0: pts[0][1], Q1: pts[1][0], P1: pts[1][1] };
+  }
+
+  function shiftWord(val) {
+    if (Math.abs(val) < 3) return 'none';
+    return val > 0 ? 'right' : 'left';
+  }
+
+  function renderGraph() {
+    const svg = document.getElementById('chart');
+    svg.innerHTML = '';
+
+    const mD = state.mode === 'sandbox' ? state.mD : 1.0;
+    const mS = state.mode === 'sandbox' ? state.mS : 1.0;
+    const dD = state.dD;
+    const dS = state.dS;
+    const eq = solveMarket(dD, dS, mD, mS);
+
+    const movedD = Math.abs(dD) >= 2;
+    const movedS = Math.abs(dS) >= 2;
+    const movedAny = movedD || movedS;
+
+    // Defs
+    const defs = el('defs', {}, svg);
+    const addMarker = (id, color) => {
+      const m = el('marker', {
+        id, viewBox: '0 0 10 10', refX: '8', refY: '5',
+        markerWidth: '6.5', markerHeight: '6.5', orient: 'auto-start-reverse'
+      }, defs);
+      el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: color }, m);
+    };
+    addMarker('arr-blue', '#006fb9');
+    addMarker('arr-rust', '#c6532d');
+    addMarker('arr-gold', '#c98a1a');
+
+    const clip = el('clipPath', { id: 'plot-clip' }, defs);
+    el('rect', {
+      x: VIEW.padL, y: VIEW.padT,
+      width: VIEW.w - VIEW.padL - VIEW.padR,
+      height: VIEW.h - VIEW.padT - VIEW.padB
+    }, clip);
+
+    // Light grid
+    const gGrid = el('g', {}, svg);
+    for (let v = 20; v <= 80; v += 20) {
+      el('line', { x1: toSX(v), y1: VIEW.padT, x2: toSX(v), y2: VIEW.h - VIEW.padB, stroke: '#edf1f5', 'stroke-width': 1 }, gGrid);
+      el('line', { x1: VIEW.padL, y1: toSY(v), x2: VIEW.w - VIEW.padR, y2: toSY(v), stroke: '#edf1f5', 'stroke-width': 1 }, gGrid);
+    }
+
+    // Axes
+    const gAxes = el('g', {}, svg);
+    const axY = VIEW.h - VIEW.padB;
+    el('line', { x1: VIEW.padL, y1: axY, x2: VIEW.w - VIEW.padR + 4, y2: axY, stroke: '#26333f', 'stroke-width': 1.8 }, gAxes);
+    el('line', { x1: VIEW.padL, y1: axY, x2: VIEW.padL, y2: VIEW.padT - 4, stroke: '#26333f', 'stroke-width': 1.8 }, gAxes);
+
+    // Axis titles cleanly separated from ticks
+    addText('Quantity (Q)', {
+      x: VIEW.w - VIEW.padR, y: axY + 42, 'text-anchor': 'end',
+      'font-size': 12.5, 'font-weight': 700, fill: '#26333f'
+    }, gAxes);
+    addText('Price (P)', {
+      x: VIEW.padL, y: VIEW.padT - 11, 'text-anchor': 'start',
+      'font-size': 12.5, 'font-weight': 700, fill: '#26333f'
+    }, gAxes);
+
+    const gPlot = el('g', { 'clip-path': 'url(#plot-clip)' }, svg);
+
+    // Line equations:
+    // D: P = -mD * Q + 50 + mD*(50 + dD)
+    // S: P =  mS * Q + 50 - mS*(50 + dS)
+    const d1Seg = clipLine(-mD, 50 + mD * 50);
+    const s1Seg = clipLine(mS, 50 - mS * 50);
+    const d2Seg = clipLine(-mD, 50 + mD * (50 + dD));
+    const s2Seg = clipLine(mS, 50 - mS * (50 + dS));
+
+    const drawCurve = (seg, color, width, label, side, draggableKey = null) => {
+      if (!seg) return;
+      if (draggableKey) {
+        const hit = el('line', {
+          x1: toSX(seg.Q0), y1: toSY(seg.P0), x2: toSX(seg.Q1), y2: toSY(seg.P1),
+          stroke: 'transparent', 'stroke-width': 26, style: 'cursor: grab;'
+        }, gPlot);
+        hit.dataset.curve = draggableKey;
+      }
+      el('line', {
+        x1: toSX(seg.Q0), y1: toSY(seg.P0), x2: toSX(seg.Q1), y2: toSY(seg.P1),
+        stroke: color, 'stroke-width': width,
+        style: draggableKey ? 'cursor: grab;' : ''
+      }, gPlot);
+
+      // Label near upper-right or lower-right end
+      const lx = side === 'D' ? seg.Q1 - 4 : seg.Q1 - 4;
+      const ly = side === 'D' ? seg.P1 + 3.5 : seg.P1 - 3;
+      addText(label, {
+        x: toSX(lx), y: toSY(ly), 'text-anchor': 'end',
+        'font-size': 13, 'font-weight': 800, fill: color,
+        stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke'
+      }, gPlot);
+
+      // Sleek drag handle on active curve
+      if (draggableKey) {
+        const tPos = side === 'D' ? 0.24 : 0.76;
+        const hQ = seg.Q0 + (seg.Q1 - seg.Q0) * tPos;
+        const hP = seg.P0 + (seg.P1 - seg.P0) * tPos;
+        const hg = el('g', { style: 'cursor: grab;' }, gPlot);
+        hg.dataset.curve = draggableKey;
+        el('circle', { cx: toSX(hQ), cy: toSY(hP), r: 10.5, fill: color, stroke: '#fff', 'stroke-width': 2.2 }, hg);
+        addText('⇄', { x: toSX(hQ), y: toSY(hP) + 4, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#fff' }, hg);
+      }
+    };
+
+    const drawShiftArrow = (qFrom, qTo, Plevel, color, markerId) => {
+      if (Math.abs(qTo - qFrom) < 5) return;
+      const x1 = toSX(qFrom), x2 = toSX(qTo), y = toSY(Plevel);
+      const pad = (x2 - x1) * 0.16;
+      el('line', {
+        x1: x1 + pad, y1: y, x2: x2 - pad, y2: y,
+        stroke: color, 'stroke-width': 2.2, 'marker-end': `url(#${markerId})`
+      }, gPlot);
+    };
+
+    // 1) Baseline curves (muted if shifted)
+    if (movedD) {
+      drawCurve(d1Seg, '#9aa5b1', 1.7, 'D₁', 'D', null);
+      drawCurve(d2Seg, '#006fb9', 2.8, 'D₂', 'D', 'D');
+      // Shift arrow near upper segment where P=76
+      const q1 = 50 + (50 - 76) / mD;
+      const q2 = q1 + dD;
+      if (q1 > 6 && q1 < 94 && q2 > 6 && q2 < 94) drawShiftArrow(q1, q2, 76, '#006fb9', 'arr-blue');
+    } else {
+      drawCurve(d1Seg, '#006fb9', 2.7, 'D₁', 'D', 'D');
+    }
+
+    if (movedS) {
+      drawCurve(s1Seg, '#9aa5b1', 1.7, 'S₁', 'S', null);
+      drawCurve(s2Seg, '#c6532d', 2.8, 'S₂', 'S', 'S');
+      const q1 = 50 + (76 - 50) / mS;
+      const q2 = q1 + dS;
+      if (q1 > 6 && q1 < 94 && q2 > 6 && q2 < 94) drawShiftArrow(q1, q2, 76, '#c6532d', 'arr-rust');
+    } else {
+      drawCurve(s1Seg, '#c6532d', 2.7, 'S₁', 'S', 'S');
+    }
+
+    // 2) Optional Shortage / Surplus bracket at Old Price P1 = 50
+    const showGap = ((state.mode === 'sandbox' && state.showDiseq) ||
+                     (state.mode !== 'sandbox' && state.checked && state.showPDiseq))
+                    && Math.abs(eq.gapAtP1) >= 2.5;
+    if (showGap) {
+      const qLeft = Math.max(4, Math.min(eq.QdAtP1, eq.QsAtP1));
+      const qRight = Math.min(96, Math.max(eq.QdAtP1, eq.QsAtP1));
+      const y50 = toSY(50);
+      el('line', {
+        x1: toSX(qLeft), y1: y50, x2: toSX(qRight), y2: y50,
+        stroke: '#c98a1a', 'stroke-width': 4.5, opacity: 0.88
+      }, gPlot);
+      el('circle', { cx: toSX(eq.QdAtP1), cy: y50, r: 4.5, fill: '#006fb9', stroke: '#fff', 'stroke-width': 1.5 }, gPlot);
+      el('circle', { cx: toSX(eq.QsAtP1), cy: y50, r: 4.5, fill: '#c6532d', stroke: '#fff', 'stroke-width': 1.5 }, gPlot);
+
+      const isShortage = eq.gapAtP1 > 0;
+      const badgeTxt = isShortage
+        ? `Shortage at P₁ (${Math.abs(eq.gapAtP1).toFixed(0)}) → P bids ↑`
+        : `Surplus at P₁ (${Math.abs(eq.gapAtP1).toFixed(0)}) → P falls ↓`;
+      const midX = toSX((qLeft + qRight) / 2);
+      const badgeY = isShortage ? y50 + 22 : y50 - 16;
+      const wBox = 188;
+      const clampedX = Math.max(VIEW.padL + wBox / 2 + 4, Math.min(VIEW.w - VIEW.padR - wBox / 2 - 4, midX));
+      el('rect', { x: clampedX - wBox / 2, y: badgeY - 13, width: wBox, height: 20, rx: 10, fill: '#c98a1a' }, gPlot);
+      addText(badgeTxt, { x: clampedX, y: badgeY + 1, 'text-anchor': 'middle', 'font-size': 10.8, 'font-weight': 700, fill: '#fff' }, gPlot);
+    }
+
+    // 3) Equilibria E1 (50, 50) and E2 (eq.Q, eq.P) + clean projections
+    const gPts = el('g', {}, svg);
+    const qTicks = [];
+    const pTicks = [];
+
+    const drawEq = (Q, P, label, color, qLbl, pLbl, isOld = false) => {
+      const sx = toSX(Q), sy = toSY(P);
+      el('line', { x1: sx, y1: sy, x2: sx, y2: axY, stroke: color, 'stroke-width': isOld ? 1.1 : 1.35, 'stroke-dasharray': isOld ? '2 3' : '4 3', opacity: 0.78 }, gPts);
+      el('line', { x1: VIEW.padL, y1: sy, x2: sx, y2: sy, stroke: color, 'stroke-width': isOld ? 1.1 : 1.35, 'stroke-dasharray': isOld ? '2 3' : '4 3', opacity: 0.78 }, gPts);
+      el('circle', {
+        cx: sx, cy: sy, r: isOld ? 5.2 : 6.4,
+        fill: isOld ? '#fff' : color, stroke: isOld ? color : '#fff', 'stroke-width': 2.2
+      }, gPts);
+      const dx = isOld ? -18 : (Q >= 50 ? 10 : -20);
+      const dy = isOld ? -10 : (P >= 50 ? -10 : 16);
+      addText(label, {
+        x: sx + dx, y: sy + dy, 'font-size': 13.5, 'font-weight': 800, fill: color,
+        stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke'
+      }, gPts);
+      qTicks.push({ pos: sx, text: qLbl, color });
+      pTicks.push({ pos: sy, text: pLbl, color });
+    };
+
+    drawEq(50, 50, 'E₁', movedAny ? '#6e7c8a' : '#26333f', 'Q₁', 'P₁', movedAny);
+    if (movedAny) {
+      drawEq(eq.Q, eq.P, 'E₂', '#257a5b', 'Q₂', 'P₂', false);
+    }
+
+    // Collision-free projection tick labels
+    const placeTicks = (arr, isX) => {
+      arr.sort((a, b) => a.pos - b.pos);
+      const minGap = isX ? 24 : 15;
+      if (arr.length === 2 && Math.abs(arr[1].pos - arr[0].pos) < 6) {
+        arr[0].text = `${arr[0].text}=${arr[1].text}`;
+        arr[0].color = '#257a5b';
+        arr.pop();
+      } else if (arr.length === 2 && (arr[1].pos - arr[0].pos) < minGap) {
+        const mid = (arr[0].pos + arr[1].pos) / 2;
+        arr[0].pos = mid - minGap / 2;
+        arr[1].pos = mid + minGap / 2;
+      }
+      for (const t of arr) {
+        if (isX) {
+          addText(t.text, { x: t.pos, y: axY + 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: t.color }, gPts);
+        } else {
+          addText(t.text, { x: VIEW.padL - 8, y: t.pos + 4, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: t.color }, gPts);
+        }
+      }
+    };
+    placeTicks(qTicks, true);
+    placeTicks(pTicks, false);
+
+    updateMetrics(eq, dD, dS);
+    if (state.mode === 'sandbox') updateSandboxNarrative(eq, dD, dS, mD, mS);
+    else updatePracticeShiftPill();
+  }
+
+  function updateMetrics(eq, dD, dS) {
+    const set = (id, t) => { document.getElementById(id).textContent = t; };
+    const dw = shiftWord(dD), sw = shiftWord(dS);
+
+    set('m-dshift', dw === 'none' ? 'None' : (dw === 'right' ? 'Right (D ↑)' : 'Left (D ↓)'));
+    set('m-dshift-sub', `ΔD = ${dD > 0 ? '+' : ''}${dD}`);
+    set('m-sshift', sw === 'none' ? 'None' : (sw === 'right' ? 'Right (S ↑)' : 'Left (S ↓)'));
+    set('m-sshift-sub', `ΔS = ${dS > 0 ? '+' : ''}${dS}`);
+
+    set('m-price', `$${eq.P.toFixed(2)}`);
+    const dP = eq.P - 50;
+    set('m-price-sub', Math.abs(dP) < 0.25 ? 'Unchanged from P₁' : (dP > 0 ? `↑ Up +$${dP.toFixed(2)}` : `↓ Down −$${Math.abs(dP).toFixed(2)}`));
+
+    set('m-qty', eq.Q.toFixed(1));
+    const dQ = eq.Q - 50;
+    set('m-qty-sub', Math.abs(dQ) < 0.25 ? 'Unchanged from Q₁' : (dQ > 0 ? `↑ Up +${dQ.toFixed(1)}` : `↓ Down −${Math.abs(dQ).toFixed(1)}`));
+  }
+
+  function updateSandboxNarrative(eq, dD, dS, mD, mS) {
+    const title = document.getElementById('sb-title');
+    const body = document.getElementById('sb-body');
+    const dw = shiftWord(dD), sw = shiftWord(dS);
+
+    if (dw === 'none' && sw === 'none') {
+      title.textContent = 'Market in Equilibrium (E₁: P = $50, Q = 50)';
+      body.innerHTML = `<p>Grab <strong>D₁</strong> (blue) or <strong>S₁</strong> (red) directly on the graph and slide it left or right—or try one of the <em>“Why Ambiguous?”</em> demos below.</p>`;
+      return;
+    }
+
+    const dP = eq.P - 50, dQ = eq.Q - 50;
+    const pTxt = Math.abs(dP) < 0.25 ? 'stays virtually unchanged' : (dP > 0 ? `rises to <strong>$${eq.P.toFixed(2)}</strong>` : `falls to <strong>$${eq.P.toFixed(2)}</strong>`);
+    const qTxt = Math.abs(dQ) < 0.25 ? 'stays virtually unchanged' : (dQ > 0 ? `increases to <strong>${eq.Q.toFixed(1)}</strong>` : `decreases to <strong>${eq.Q.toFixed(1)}</strong>`);
+
+    let extra = '';
+    if (dw !== 'none' && sw !== 'none') {
+      const comb = combinedRule(dw, sw);
+      title.textContent = `Simultaneous Shift: Demand ${cap(dw)} & Supply ${cap(sw)}`;
+      extra = `<div class="callout-box gold"><strong>Simultaneous Shift Insight:</strong> ${comb.rule} Try dragging one curve slightly farther than the other to watch the ambiguous variable flip!</div>`;
+    } else if (dw !== 'none') {
+      title.textContent = `Demand Shifts ${cap(dw)} (${dw === 'right' ? 'Demand Increase' : 'Demand Decrease'})`;
+    } else {
+      title.textContent = `Supply Shifts ${cap(sw)} (${sw === 'right' ? 'Supply Increase' : 'Supply Decrease'})`;
+    }
+
+    let diseqNote = '';
+    if (state.showDiseq && Math.abs(eq.gapAtP1) >= 2.5) {
+      diseqNote = eq.gapAtP1 > 0
+        ? `<div class="callout-box green"><strong>Adjustment mechanism at old price $50:</strong> Buyers want ${eq.QdAtP1.toFixed(0)} units while sellers offer only ${eq.QsAtP1.toFixed(0)} → a <strong>shortage of ${Math.abs(eq.gapAtP1).toFixed(0)} units</strong> bids the price up until the market clears at E₂.</div>`
+        : `<div class="callout-box green"><strong>Adjustment mechanism at old price $50:</strong> Sellers offer ${eq.QsAtP1.toFixed(0)} units while buyers want only ${eq.QdAtP1.toFixed(0)} → a <strong>surplus of ${Math.abs(eq.gapAtP1).toFixed(0)} units</strong> pushes the price down until the market clears at E₂.</div>`;
+    }
+
+    let slopeNote = '';
+    if (state.showSlopePanel && (Math.abs(mD - 1) > 0.1 || Math.abs(mS - 1) > 0.1)) {
+      slopeNote = `<p style="font-size:0.83rem; color:var(--muted);"><em>Elasticity note:</em> Notice how steeper (more inelastic) curves absorb more of a shift through <strong>price</strong>, while flatter (more elastic) curves absorb more through <strong>quantity</strong>.</p>`;
+    }
+
+    body.innerHTML = `<p>From E₁ to E₂, equilibrium price ${pTxt} and equilibrium quantity ${qTxt}.</p>${diseqNote}${extra}${slopeNote}`;
+  }
+
+  function updatePracticeShiftPill() {
+    const dw = shiftWord(state.dD), sw = shiftWord(state.dS);
+    document.getElementById('p-shift-status').textContent = `D: ${dw} · S: ${sw}`;
+  }
+
+  /* =========================================================================
+   * 6. DIRECT POINTER DRAGGING ON SVG
+   * ========================================================================= */
+  function attachDrag() {
+    const svg = document.getElementById('chart');
+
+    const updateFromPointer = (evt) => {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((evt.clientX - rect.left) / rect.width) * VIEW.w;
+      const sy = ((evt.clientY - rect.top) / rect.height) * VIEW.h;
+      const Q = fromSX(sx);
+      const P = fromSY(sy);
+      const mD = state.mode === 'sandbox' ? state.mD : 1.0;
+      const mS = state.mode === 'sandbox' ? state.mS : 1.0;
+
+      if (state.dragging === 'D') {
+        const raw = Q - (50 + (50 - P) / mD);
+        state.dD = Math.max(-30, Math.min(30, Math.round(raw)));
+      } else if (state.dragging === 'S') {
+        const raw = Q - (50 + (P - 50) / mS);
+        state.dS = Math.max(-30, Math.min(30, Math.round(raw)));
+      }
+      syncSliders();
+      renderGraph();
+    };
+
+    svg.addEventListener('pointerdown', (evt) => {
+      let target = evt.target;
+      let curveKey = null;
+      while (target && target !== svg) {
+        if (target.dataset && target.dataset.curve) {
+          curveKey = target.dataset.curve;
+          break;
+        }
+        target = target.parentNode;
+      }
+      if (!curveKey) return;
+      state.dragging = curveKey;
+      svg.setPointerCapture(evt.pointerId);
+      updateFromPointer(evt);
+    });
+
+    svg.addEventListener('pointermove', (evt) => {
+      if (!state.dragging) return;
+      updateFromPointer(evt);
+    });
+
+    const stop = () => { state.dragging = null; };
+    svg.addEventListener('pointerup', stop);
+    svg.addEventListener('pointercancel', stop);
+  }
+
+  function syncSliders() {
+    document.getElementById('sl-d').value = state.dD;
+    document.getElementById('val-d').textContent = (state.dD > 0 ? '+' : '') + state.dD;
+    document.getElementById('sl-s').value = state.dS;
+    document.getElementById('val-s').textContent = (state.dS > 0 ? '+' : '') + state.dS;
+  }
+
+  function slopeLabel(m) {
+    if (m < 0.7) return `Flat / Elastic (${m.toFixed(2)})`;
+    if (m > 1.45) return `Steep / Inelastic (${m.toFixed(2)})`;
+    return `Unit-like (${m.toFixed(2)})`;
+  }
+
+  /* =========================================================================
+   * 7. PRACTICE MODE (ONE-EVENT & TWO-EVENT)
+   * ========================================================================= */
+  function startNewProblem(similar = false) {
+    state.checked = false;
+    state.dD = 0;
+    state.dS = 0;
+    state.showPDiseq = false;
+    document.getElementById('chk-p-diseq').checked = false;
+    document.getElementById('p-diseq-wrap').classList.add('hidden');
+    document.getElementById('mag-box').classList.add('hidden');
+    document.getElementById('sl-mag').value = 0;
+    document.getElementById('val-mag').textContent = 'Equal shifts';
+
+    const prev = similar ? state.problem : null;
+    state.problem = state.mode === 'one'
+      ? makeOneProblem(state.includeTraps, prev)
+      : makeTwoProblem(prev);
+
+    const p = state.problem;
+    document.getElementById('graph-market-title').textContent = `Market for ${cap(p.market)}`;
+    document.getElementById('btn-similar').classList.toggle('hidden', p.mode === 'one' && p.event.affectedCurve === 'none');
+
+    const box = document.getElementById('p-events-box');
+    if (p.mode === 'one') {
+      document.getElementById('p-kicker').textContent = 'One-Event Practice';
+      document.getElementById('p-step1-label').textContent = 'Step 1: Shift the affected curve on the graph';
+      document.getElementById('p-step1-help').textContent = state.includeTraps
+        ? 'Drag D or S left/right—or leave BOTH curves centered if this is an own-price movement along the curve!'
+        : 'Drag Demand (blue) or Supply (red) left or right on the graph (or use the quick buttons below the graph).';
+      box.innerHTML = `
+        <div class="event-card">
+          <p class="event-kicker">Market: ${cap(p.market)}</p>
+          <p class="event-text">${p.event.prompt}</p>
+        </div>
+      `;
+    } else {
+      document.getElementById('p-kicker').textContent = 'Two-Event Practice (Simultaneous Shifts)';
+      document.getElementById('p-step1-label').textContent = 'Step 1: Shift BOTH curves on the graph';
+      document.getElementById('p-step1-help').textContent = 'Drag Demand (blue) for Event 1 and Supply (red) for Event 2 onto the same graph, then predict the combined effect.';
+      box.innerHTML = `
+        <div class="event-card d">
+          <p class="event-kicker">Event 1 · Demand Side (${cap(p.market)})</p>
+          <p class="event-text">${p.demandEvent.prompt}</p>
+        </div>
+        <div class="event-card s">
+          <p class="event-kicker">Event 2 · Supply Side (${cap(p.market)})</p>
+          <p class="event-text">${p.supplyEvent.prompt}</p>
+        </div>
+      `;
+    }
+
+    // Show or hide "movement along curve" dropdown option cleanly
+    const showMoveOpt = (state.mode === 'one' && state.includeTraps);
+    ['p-pred-p', 'p-pred-q'].forEach(id => {
+      const sel = document.getElementById(id);
+      sel.value = '';
+      Array.from(sel.options).forEach(opt => {
+        if (opt.value === 'movement') opt.hidden = !showMoveOpt;
+        if (opt.value === 'ambiguous') opt.hidden = (state.mode === 'one');
+      });
+    });
+
+    const fb = document.getElementById('p-feedback');
+    fb.className = 'feedback hidden';
+    fb.innerHTML = '';
+
+    syncSliders();
+    renderGraph();
+  }
+
+  function setPracticeFeedback(type, html) {
+    const fb = document.getElementById('p-feedback');
+    fb.className = `feedback ${type}`;
+    fb.innerHTML = html;
+  }
+
+  function updateScoreLabel() {
+    document.getElementById('p-score').textContent =
+      `Correct: ${state.correctCount} / ${state.totalCount} · Streak: ${state.streak}`;
+  }
+
+  function checkPracticeWork() {
+    if (!state.problem) return;
+    const predP = document.getElementById('p-pred-p').value;
+    const predQ = document.getElementById('p-pred-q').value;
+    if (!predP || !predQ) {
+      setPracticeFeedback('info', 'Select your predictions for both Equilibrium Price and Equilibrium Quantity before checking.');
+      return;
+    }
+
+    const userD = shiftWord(state.dD);
+    const userS = shiftWord(state.dS);
+    const p = state.problem;
+    const errs = [];
+
+    if (p.mode === 'one') {
+      const ev = p.event;
+      const wantD = ev.affectedCurve === 'demand' ? ev.shiftDirection : 'none';
+      const wantS = ev.affectedCurve === 'supply' ? ev.shiftDirection : 'none';
+
+      if (ev.affectedCurve === 'none') {
+        if (userD !== 'none' || userS !== 'none') {
+          errs.push('<strong>Curve shift trap:</strong> A change in the good’s <em>own price</em> does NOT shift Demand or Supply! Reset both curves to center.');
+        }
+      } else {
+        if (userD !== wantD || userS !== wantS) {
+          if (userD === 'none' && userS === 'none') {
+            errs.push(`<strong>Missing shift:</strong> Drag the <strong>${cap(ev.affectedCurve)}</strong> curve on the graph first!`);
+          } else if (wantD !== 'none' && userS !== 'none') {
+            errs.push(`<strong>Wrong curve:</strong> This event (${ev.category}) affects <strong>buyers (Demand)</strong>, not sellers (Supply).`);
+          } else if (wantS !== 'none' && userD !== 'none') {
+            errs.push(`<strong>Wrong curve:</strong> This event (${ev.category}) affects <strong>sellers (Supply)</strong>, not buyers (Demand).`);
+          } else {
+            errs.push(`<strong>Right curve, wrong direction:</strong> ${cap(ev.affectedCurve)} should shift <strong>${ev.shiftDirection}</strong>.`);
+          }
+        }
+      }
+
+      if (predP !== ev.priceEffect) errs.push(`<strong>Price prediction:</strong> Check E₂ vs. E₁ vertically—correct answer is <strong>${cap(ev.priceEffect)}</strong>.`);
+      if (predQ !== ev.quantityEffect) errs.push(`<strong>Quantity prediction:</strong> Check E₂ vs. E₁ horizontally—correct answer is <strong>${cap(ev.quantityEffect)}</strong>.`);
+
+      if (!state.checked) state.totalCount++;
+      if (errs.length === 0) {
+        if (!state.checked) { state.correctCount++; state.streak++; }
+        state.checked = true;
+        setPracticeFeedback('ok', `<strong>Nailed it!</strong> ${ev.explanation}`);
+        if (ev.affectedCurve !== 'none') document.getElementById('p-diseq-wrap').classList.remove('hidden');
+      } else {
+        state.streak = 0;
+        setPracticeFeedback('err', errs.join('<br>'));
+      }
+      updateScoreLabel();
+      return;
+    }
+
+    // Two-Event Mode
+    const wantD = p.demandEvent.shiftDirection;
+    const wantS = p.supplyEvent.shiftDirection;
+    const comb = combinedRule(wantD, wantS);
+
+    if (userD !== wantD) errs.push(`<strong>Demand shift (Event 1):</strong> Demand should shift <strong>${wantD}</strong> (${p.demandEvent.category}).`);
+    if (userS !== wantS) errs.push(`<strong>Supply shift (Event 2):</strong> Supply should shift <strong>${wantS}</strong> (${p.supplyEvent.category}).`);
+    if (predP !== comb.price) errs.push(`<strong>Combined Price:</strong> Correct answer is <strong>${cap(comb.price)}</strong>.`);
+    if (predQ !== comb.quantity) errs.push(`<strong>Combined Quantity:</strong> Correct answer is <strong>${cap(comb.quantity)}</strong>.`);
+
+    if (!state.checked) state.totalCount++;
+    if (errs.length === 0) {
+      if (!state.checked) { state.correctCount++; state.streak++; }
+      state.checked = true;
+      setPracticeFeedback('ok', `<strong>Spot on!</strong> ${comb.rule}`);
+      unlockMagnitudeProof(p, comb);
+    } else {
+      state.streak = 0;
+      setPracticeFeedback('err', errs.join('<br>'));
+    }
+    updateScoreLabel();
+  }
+
+  function unlockMagnitudeProof(problem, comb) {
+    const box = document.getElementById('mag-box');
+    box.classList.remove('hidden');
+    document.getElementById('mag-desc').textContent =
+      `Both shifts are active on your graph. Slide left or right to compare shift sizes: notice how ${cap(comb.certain)} always stays ${comb[comb.certain]}d, while ${cap(comb.ambig)} crosses back and forth across E₁!`;
+    document.getElementById('sl-mag').value = 0;
+    applyMagnitudeSlider(0);
+  }
+
+  function applyMagnitudeSlider(mag) {
+    if (!state.problem || state.problem.mode !== 'two') return;
+    const dSign = state.problem.demandEvent.shiftDirection === 'right' ? 1 : -1;
+    const sSign = state.problem.supplyEvent.shiftDirection === 'right' ? 1 : -1;
+    const base = 18;
+    state.dD = dSign * Math.max(4, Math.min(30, base + Math.round(mag * 0.7)));
+    state.dS = sSign * Math.max(4, Math.min(30, base - Math.round(mag * 0.7)));
+    document.getElementById('val-mag').textContent =
+      Math.abs(mag) <= 1 ? 'Equal shifts' : (mag > 0 ? 'Bigger Demand shift' : 'Bigger Supply shift');
+    renderGraph();
+  }
+
+  function revealPracticeAnswer() {
+    if (!state.problem) return;
+    const p = state.problem;
+    state.checked = true;
+
+    if (p.mode === 'one') {
+      const ev = p.event;
+      state.dD = ev.affectedCurve === 'demand' ? (ev.shiftDirection === 'right' ? 20 : -20) : 0;
+      state.dS = ev.affectedCurve === 'supply' ? (ev.shiftDirection === 'right' ? 20 : -20) : 0;
+      document.getElementById('p-pred-p').value = ev.priceEffect;
+      document.getElementById('p-pred-q').value = ev.quantityEffect;
+      setPracticeFeedback('info',
+        `<strong>Solution shown on graph:</strong> ${ev.affectedCurve === 'none' ? 'Neither curve shifts.' : `${cap(ev.affectedCurve)} shifts <strong>${ev.shiftDirection}</strong>.`} ${ev.explanation}`);
+      if (ev.affectedCurve !== 'none') document.getElementById('p-diseq-wrap').classList.remove('hidden');
+    } else {
+      const comb = combinedRule(p.demandEvent.shiftDirection, p.supplyEvent.shiftDirection);
+      state.dD = p.demandEvent.shiftDirection === 'right' ? 18 : -18;
+      state.dS = p.supplyEvent.shiftDirection === 'right' ? 18 : -18;
+      document.getElementById('p-pred-p').value = comb.price;
+      document.getElementById('p-pred-q').value = comb.quantity;
+      setPracticeFeedback('info',
+        `<strong>Solution shown on graph:</strong> Demand shifts <strong>${p.demandEvent.shiftDirection}</strong> (${p.demandEvent.explanation}) and Supply shifts <strong>${p.supplyEvent.shiftDirection}</strong> (${p.supplyEvent.explanation})<br>${comb.rule}`);
+      unlockMagnitudeProof(p, comb);
+    }
+    syncSliders();
+    renderGraph();
+  }
+
+  function showHint() {
+    if (!state.problem) return;
+    const p = state.problem;
+    if (p.mode === 'one') {
+      const ev = p.event;
+      if (ev.affectedCurve === 'none') {
+        setPracticeFeedback('info', '<strong>Hint:</strong> Check what actually changed—was it a non-price shifter, or the market price of the good itself?');
+      } else {
+        setPracticeFeedback('info', `<strong>Hint:</strong> Look at the determinant (<em>${ev.category}</em>). Does it directly affect <strong>${ev.affectedCurve === 'demand' ? 'buyers (Demand)' : 'sellers (Supply)'}</strong>?`);
+      }
+    } else {
+      setPracticeFeedback('info', `<strong>Hint:</strong> Take them one at a time! Event 1 is a <em>${p.demandEvent.category}</em> shifter on Demand; Event 2 is a <em>${p.supplyEvent.category}</em> shifter on Supply. Drag each curve, then check whether they push P and Q in the same direction or opposite directions.`);
+    }
+  }
+
+  /* =========================================================================
+   * 8. MODE SWITCHING & EVENT WIRING
+   * ========================================================================= */
+  function switchMode(mode) {
+    state.mode = mode;
+    document.getElementById('tab-sandbox').classList.toggle('active', mode === 'sandbox');
+    document.getElementById('tab-one').classList.toggle('active', mode === 'one');
+    document.getElementById('tab-two').classList.toggle('active', mode === 'two');
+    document.getElementById('tab-sandbox').setAttribute('aria-selected', String(mode === 'sandbox'));
+    document.getElementById('tab-one').setAttribute('aria-selected', String(mode === 'one'));
+    document.getElementById('tab-two').setAttribute('aria-selected', String(mode === 'two'));
+
+    const isSB = mode === 'sandbox';
+    document.getElementById('panel-sandbox').classList.toggle('hidden', !isSB);
+    document.getElementById('panel-practice').classList.toggle('hidden', isSB);
+    document.getElementById('trap-toggle-wrap').classList.toggle('hidden', mode !== 'one');
+
+    const tag = document.getElementById('graph-mode-tag');
+    if (isSB) {
+      tag.textContent = 'Live Sandbox';
+      tag.className = 'pill-tag';
+      document.getElementById('graph-market-title').textContent = 'Competitive Market';
+      document.getElementById('mag-box').classList.add('hidden');
+      renderGraph();
+    } else {
+      tag.textContent = mode === 'one' ? 'One-Event Practice' : 'Two-Event Practice';
+      tag.className = mode === 'one' ? 'pill-tag green' : 'pill-tag rust';
+      startNewProblem(false);
+    }
+  }
+
+  document.getElementById('tab-sandbox').addEventListener('click', () => switchMode('sandbox'));
+  document.getElementById('tab-one').addEventListener('click', () => switchMode('one'));
+  document.getElementById('tab-two').addEventListener('click', () => switchMode('two'));
+
+  // Quick shift buttons under graph
+  const stepShift = (curve, val) => {
+    if (curve === 'D') state.dD = val;
+    else state.dS = val;
+    syncSliders();
+    renderGraph();
+  };
+  document.getElementById('btn-d-left').addEventListener('click', () => stepShift('D', -20));
+  document.getElementById('btn-d-zero').addEventListener('click', () => stepShift('D', 0));
+  document.getElementById('btn-d-right').addEventListener('click', () => stepShift('D', 20));
+  document.getElementById('btn-s-left').addEventListener('click', () => stepShift('S', -20));
+  document.getElementById('btn-s-zero').addEventListener('click', () => stepShift('S', 0));
+  document.getElementById('btn-s-right').addEventListener('click', () => stepShift('S', 20));
+
+  document.getElementById('btn-reset-graph').addEventListener('click', () => {
+    state.dD = 0; state.dS = 0; syncSliders(); renderGraph();
+  });
+
+  // Sandbox sliders & toggles
+  document.getElementById('sl-d').addEventListener('input', (e) => {
+    state.dD = parseInt(e.target.value, 10); syncSliders(); renderGraph();
+  });
+  document.getElementById('sl-s').addEventListener('input', (e) => {
+    state.dS = parseInt(e.target.value, 10); syncSliders(); renderGraph();
+  });
+  document.getElementById('chk-diseq').addEventListener('change', (e) => {
+    state.showDiseq = e.target.checked; renderGraph();
+  });
+  document.getElementById('chk-slope').addEventListener('change', (e) => {
+    state.showSlopePanel = e.target.checked;
+    document.getElementById('slope-controls').classList.toggle('hidden', !state.showSlopePanel);
+    renderGraph();
+  });
+  document.getElementById('sl-md').addEventListener('input', (e) => {
+    state.mD = parseFloat(e.target.value);
+    document.getElementById('val-md').textContent = slopeLabel(state.mD);
+    renderGraph();
+  });
+  document.getElementById('sl-ms').addEventListener('input', (e) => {
+    state.mS = parseFloat(e.target.value);
+    document.getElementById('val-ms').textContent = slopeLabel(state.mS);
+    renderGraph();
+  });
+  document.getElementById('btn-reset-slopes').addEventListener('click', () => {
+    state.mD = 1.0; state.mS = 1.0;
+    document.getElementById('sl-md').value = 1.0;
+    document.getElementById('sl-ms').value = 1.0;
+    document.getElementById('val-md').textContent = slopeLabel(1.0);
+    document.getElementById('val-ms').textContent = slopeLabel(1.0);
+    renderGraph();
+  });
+
+  // Instant Ambiguity demos
+  const DEMOS = {
+    ds_big_d: { dD: 26, dS: 10 },
+    ds_big_s: { dD: 10, dS: 26 },
+    d_up_s_down_big_d: { dD: 26, dS: -10 },
+    d_up_s_down_big_s: { dD: 10, dS: -26 }
+  };
+  document.querySelectorAll('.demo-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cfg = DEMOS[btn.dataset.demo];
+      state.dD = cfg.dD; state.dS = cfg.dS;
+      syncSliders(); renderGraph();
+    });
+  });
+
+  // Practice buttons
+  document.getElementById('chk-traps').addEventListener('change', (e) => {
+    state.includeTraps = e.target.checked;
+    startNewProblem(false);
+  });
+  document.getElementById('btn-new-prob').addEventListener('click', () => startNewProblem(false));
+  document.getElementById('btn-similar').addEventListener('click', () => startNewProblem(true));
+  document.getElementById('btn-check-work').addEventListener('click', checkPracticeWork);
+  document.getElementById('btn-reveal').addEventListener('click', revealPracticeAnswer);
+  document.getElementById('btn-hint').addEventListener('click', showHint);
+  document.getElementById('chk-p-diseq').addEventListener('change', (e) => {
+    state.showPDiseq = e.target.checked; renderGraph();
+  });
+  document.getElementById('sl-mag').addEventListener('input', (e) => {
+    applyMagnitudeSlider(parseInt(e.target.value, 10));
+  });
+
+  // Shifters reference toggle
+  document.getElementById('btn-toggle-study').addEventListener('click', () => {
+    document.getElementById('study-drawer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  attachDrag();
+  syncSliders();
+  renderGraph();
+})();
+</script>
+</body>
+</html>
