@@ -1,7 +1,7 @@
 {
   "source_repository": "markny/sports-econ-v2",
   "source_revision": {
-    "commit": "adc44e2e2dca280c76f94149a8d13d941c7e92a5",
+    "commit": "a695285a3d722c69b92e27e756fe656881605180",
     "dirty": false
   },
   "chapters": [
@@ -86,7 +86,7 @@
     {
       "number": 14,
       "slug": "monopsony-free-agency-and-bargaining-power-in-sports",
-      "status": "forthcoming",
+      "status": "available",
       "title": "Monopsony, Free Agency, and Bargaining Power in Sports"
     },
     {
