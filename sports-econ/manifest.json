@@ -1,7 +1,7 @@
 {
   "source_repository": "markny/sports-econ-v2",
   "source_revision": {
-    "commit": "a695285a3d722c69b92e27e756fe656881605180",
+    "commit": "003062de1f0e234a0950ffafe8a2dce679d438a9",
     "dirty": false
   },
   "chapters": [
@@ -92,7 +92,7 @@
     {
       "number": 15,
       "slug": "college-sports",
-      "status": "forthcoming",
+      "status": "available",
       "title": "College Sports"
     },
     {
