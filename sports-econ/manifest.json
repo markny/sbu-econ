@@ -1,7 +1,7 @@
 {
   "source_repository": "markny/sports-econ-v2",
   "source_revision": {
-    "commit": "867d53683faaa86cd49c6b94329c85ac470df4fb",
+    "commit": "623e63c81ad4d66e6d67ece1d6c2766004cb92d2",
     "dirty": false
   },
   "chapters": [
@@ -98,7 +98,7 @@
     {
       "number": 16,
       "slug": "sports-gambling",
-      "status": "forthcoming",
+      "status": "available",
       "title": "Sports Gambling"
     },
     {
