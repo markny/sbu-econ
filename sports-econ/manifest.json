@@ -1,7 +1,7 @@
 {
   "source_repository": "markny/sports-econ-v2",
   "source_revision": {
-    "commit": "623e63c81ad4d66e6d67ece1d6c2766004cb92d2",
+    "commit": "ee5240b9afbd8ea3a3b7b94ef5415285764adf56",
     "dirty": false
   },
   "chapters": [
@@ -104,7 +104,7 @@
     {
       "number": 17,
       "slug": "moneyball-analytics-and-the-ai-revolution",
-      "status": "forthcoming",
+      "status": "available",
       "title": "Moneyball, Analytics, and the AI Revolution"
     }
   ]
